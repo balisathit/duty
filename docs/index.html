@@ -102,7 +102,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .wkd{border-top:1.5px solid var(--line);flex:1}.wkd p{font-size:15px;line-height:1.75}.wkd p small{line-height:1.4}.wkc .btn{margin:0 12px 13px}.wkc.now{box-shadow:0 0 0 3px var(--gold)}.wkc.sat .wkt{background:var(--goldt)}.wkc.off,.wkc.off .wkt{background:#f4ede6}.wkc.off .wkt b,.wkc.off .wkk b{color:var(--mute)}.wkmy{font-weight:600;background:var(--pt);border-radius:8px;padding:0 7px;margin-inline:-7px}.wkk.wkmy{border-radius:0;margin:0;padding:11px 13px}
 .wkm{display:none}.wkq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}.wkq button{border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:66px;padding:3px 0;font-size:14px;line-height:1.35}.wkq b{display:block;font:500 21px/1.3 Mitr}.wkq .off{background:#f4ede6;color:var(--mute)}.wkq .mine{background:var(--pt)}.wkq .now{box-shadow:0 0 0 3px var(--gold)}.wkq .on{background:var(--p);color:#fff}
 .wkp{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:14px}.wkp>div{padding:14px 18px}.wkp .a{background:var(--pt)}.wkp .a b{display:block;font:500 26px/1.4 Mitr;color:var(--pd)}.wkp.off .a{background:#f4ede6}.wkp.off .a b{color:var(--mute)}.wkp p{font-weight:600;font-size:17px;line-height:1.9}
-@media(max-width:1060px){.wkg{display:none}.wkm{display:block}.wkh{justify-content:space-between}.wkh h2{order:0}.wkh .xt{order:3}.wkh select{order:4;flex:1}}
+@media(max-width:1060px){.wkg{display:none}.wkm{display:block}.wkh{justify-content:space-between}.wkh h2{flex:1 1 calc(100% - 104px);max-width:calc(100% - 104px);text-align:center;font-size:clamp(14.5px,4.3vw,26px)}.wkh .xt{order:3}.wkh select{order:4;flex:1}}
 .it{border-top:1.5px dashed var(--line);padding:12px 0;display:grid;gap:8px}.it:first-of-type{border-top:0}.ih{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .rs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rs.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.rs button{border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:600;font-size:14px;min-height:44px;padding:2px}
 .rs .on{color:#fff;background:#23704a}.rs .on[data-r="สาย"]{background:#8a6100}.rs .on[data-r="ไม่ปฏิบัติ"]{background:var(--red)}.rs .on[data-r="ราชการ"],.rs .on[data-r="ลา"]{background:#3b5a8a}
@@ -116,7 +116,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div><div id="paper"></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2569-12-31c';
+const NFC = '/nfc-attendance/', VER = '2569-12-31d';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
