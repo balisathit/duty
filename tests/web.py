@@ -1,0 +1,43 @@
+# เปิดหน้าเว็บจริงกับเซิร์ฟเวอร์จำลองในเบราว์เซอร์ ตรวจ error ล้นจอ และขั้นตอนสำคัญ (ต้องมี playwright)
+import os, sys, json, re, tempfile, http.server, threading, functools, shutil
+from playwright.sync_api import sync_playwright
+D = os.path.dirname(os.path.abspath(__file__)); T = tempfile.mkdtemp(); bad = 0
+shutil.copytree(D + '/../docs', T, dirs_exist_ok=True)
+rd = lambda p: open(D + '/' + p, encoding='utf8').read(); js = lambda s: json.dumps(s, ensure_ascii=False).replace('</', '<\\/')
+shim = '<script>' + rd('mock.js') + rd('data.js') + '''
+const RD = Date, NOW = new RD('2026-11-20T03:00:00Z').getTime(); window.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(NOW); } static now() { return NOW; } };
+{ const w = WDS => WDS; let t = 'ภาคเรียนที่ ๒ ปีการศึกษา ๒๕๖๙\\nสัปดาห์ที่ ตารางเรียน\\n'; const th = n => String(n).replace(/\\d/g, x => '๐๑๒๓๔๕๖๗๘๙'[x]), W = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'];
+for (let i = 0; i < 10; i++) { const d = DATA.add('2027-01-11', Math.floor(i / 5) * 7 + i % 5); t += 'วัน' + W[i % 5] + '\\n' + (i === 9 ? 'นางสาวใหม่เอี่ยม\\nแกะกล่อง' : DATA.F[i] + '\\n' + DATA.L[i]) + '\\n' + th(+d.slice(8)) + ' ม.ค. ๒๕๗๐\\n'; }
+const g = makeGas(DATA.sheets, NFC, () => t), A = loadGas(''' + js(rd('../apps-script/Duty.gs')) + ''', g.env); window.G = g;
+window.fetch = (u, o) => new Promise(ok => setTimeout(() => ok({ json: async () => JSON.parse(A.doPost({ postData: { contents: o.body } })) }), 60)); }
+</script>'''
+h = open(T + '/index.html', encoding='utf8').read(); h = re.sub(r"const API = '[^']*'", "const API = 'x'", h).replace('<body>', '<body>' + shim, 1); open(T + '/index.html', 'w', encoding='utf8').write(h)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+s = http.server.ThreadingHTTPServer(('127.0.0.1', 8791), functools.partial(Q, directory=T)); threading.Thread(target=s.serve_forever, daemon=True).start()
+def ok(n, c, x=''):
+    global bad; bad += not c; print(('✓ ' if c else '✗ ') + n + ('' if c else ' → ' + str(x)))
+with sync_playwright() as p:
+    b = p.chromium.launch(); U = 'http://127.0.0.1:8791/'
+    for w in (360, 390, 1200):
+        for who, n in (('a', 6), ('b', 6), ('c', 3)):
+            c = b.new_context(viewport={'width': w, 'height': 800}); pg = c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e)))
+            pg.add_init_script(f"localStorage.setItem('nfc_sess','{who}'.repeat(48))"); pg.goto(U); pg.wait_for_selector('.card h2')
+            P = pg.evaluate("[...new Set([...document.querySelectorAll('#tabs [data-go]')].map(x=>x.dataset.go))]"); over = []
+            for z in P:
+                pg.evaluate("n=>document.querySelector(`[data-go=\"${n}\"]`).click()", z); pg.wait_for_timeout(200)
+                if pg.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: over.append(z)
+            if who == 'a':
+                for a in ('ppl', 'cfg', 'log'):
+                    pg.click(f'[data-at={a}]'); pg.wait_for_timeout(200)
+                    if pg.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: over.append(a)
+            ok(f'{w}px สิทธิ์ {who}: {len(P)} หน้า', not err and not over and len(P) == n, (err, over, P)); c.close()
+    c = b.new_context(viewport={'width': 390, 'height': 800}); pg = c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e))); pg.goto(U); ok('ยังไม่ล็อกอิน เห็นปุ่ม LINE', pg.is_visible('#li'))
+    pg.evaluate("localStorage.setItem('nfc_sess','b'.repeat(48))"); pg.goto(U + '#rec'); pg.reload(); pg.wait_for_selector('#fill'); pg.wait_for_selector('text=แตะบัตร 07:55')
+    pg.click('#fill'); pg.click('.k4 [data-r="ปฏิบัติ"]'); pg.click('#svr'); pg.wait_for_selector('text=บันทึกครบแล้ว'); ok('เติมอัตโนมัติ + บันทึกผล', pg.evaluate("G.S['เวร'].d.filter(r=>r[1]==='2026-11-20'&&r[5]).length") == 3, pg.evaluate("G.S['เวร'].d.filter(r=>r[1]==='2026-11-20')"))
+    pg.click('.k4 [data-r="ปฏิบัติ"]'); pg.click('#svr'); pg.wait_for_selector('text=เลือกผลก่อนบันทึก'); ok('กดซ้ำ = ล้างผล', pg.evaluate("G.S['เวร'].d.filter(r=>r[1]==='2026-11-20'&&r[5]).length") == 2)
+    pg.click('#bnav [data-go=cal]'); pg.click('[data-day="2026-11-24"]'); pg.click('[data-ed]'); pg.select_option('#sw', index=1); pg.click('#sv'); pg.wait_for_selector('text=สลับเวรแล้ว'); ok('สลับเวรจากหน้าตาราง', pg.evaluate("G.S['เวร'].d.filter(r=>r[11]).length") >= 2)
+    pg.click('#bnav [data-go=adm]'); pg.set_input_files('#of', {'name': 'a.pdf', 'mimeType': 'application/pdf', 'buffer': b'x'}); pg.wait_for_selector('#imf'); pg.fill('#ino', '40/2569'); pg.click('#sv'); pg.wait_for_selector('text=เพิ่มคนใหม่ 1 คน'); ok('นำเข้า PDF ผ่านหน้าเว็บ', pg.evaluate("G.S['เวร'].d.filter(r=>String(r[10]).includes('40/2569')).length") == 30)
+    pg.click('#bnav [data-go=sum]'); pg.evaluate('window.print=()=>{window.P=document.querySelector("#paper").innerText}'); pg.click('[data-pr=s]'); ok('พิมพ์ใบส่ง', 'ผู้ตรวจ' in pg.evaluate('P')); pg.click('[data-pr=d]'); ok('พิมพ์รายวัน', 'ผู้บันทึก' in pg.evaluate('P')); ok('ไม่มี error ระหว่างใช้งาน', not err, err)
+    b.close()
+sys.exit(1 if bad else 0)
