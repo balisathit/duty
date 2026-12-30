@@ -96,9 +96,13 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .duty>div{border:2px solid var(--ink);border-radius:14px;padding:9px 12px;background:#fff;font-weight:600;line-height:1.35}.duty small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
 .talk{background:var(--pt);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;margin-bottom:12px}.talk b{display:block;font:500 clamp(21px,5.5vw,28px)/1.35 Mitr;color:var(--pd)}
 .me{outline:3px solid var(--gold);outline-offset:-1px}
-.day{display:grid;grid-template-columns:112px minmax(0,1.1fr) minmax(0,2fr) auto;gap:4px 14px;padding:11px 0;border-top:1.5px dashed var(--line);align-items:center}.day:first-of-type{border-top:0}
-.day .dd{font:500 16px/1.3 Mitr;color:var(--pd)}.day.off{color:var(--mute)}.day.off .dd{color:var(--mute)}.day.now{background:var(--goldt);border-radius:12px;padding-inline:10px;margin-inline:-10px}.day .kn{font-weight:600}.day .ds{font-size:14.5px;color:var(--mute)}
-@media(max-width:800px){.day{grid-template-columns:minmax(0,1fr) auto}.day .kn,.day .ds{grid-column:1/-1}.day .btn{grid-row:1;grid-column:2}}
+.wkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.wkh h2{font-size:clamp(20px,5.4vw,28px)}.wkh .btn{padding-inline:15px}.wkh select{width:auto;margin-left:auto}
+.wkg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.wkc{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.wkc>div{padding:11px 13px}.wkt{background:var(--soft);font-weight:600;font-size:15px}.wkt b{display:block;font:500 32px/1.2 Mitr;color:var(--pd)}.wkk{min-height:104px}.wkk b{display:block;font:500 18px/1.4 Mitr}.wkc small,.wkp small{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.wkd{border-top:1.5px solid var(--line);flex:1}.wkd p{font-size:15px;line-height:1.75}.wkd p small{line-height:1.4}.wkc .btn{margin:0 12px 13px}.wkc.now{box-shadow:0 0 0 3px var(--gold)}.wkc.sat .wkt{background:var(--goldt)}.wkc.off,.wkc.off .wkt{background:#f4ede6}.wkc.off .wkt b,.wkc.off .wkk b{color:var(--mute)}.wkmy{font-weight:600;background:var(--pt);border-radius:8px;padding:0 7px;margin-inline:-7px}.wkk.wkmy{border-radius:0;margin:0;padding:11px 13px}
+.wkm{display:none}.wkq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}.wkq button{border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:66px;padding:3px 0;font-size:14px;line-height:1.35}.wkq b{display:block;font:500 21px/1.3 Mitr}.wkq .off{background:#f4ede6;color:var(--mute)}.wkq .mine{background:var(--pt)}.wkq .now{box-shadow:0 0 0 3px var(--gold)}.wkq .on{background:var(--p);color:#fff}
+.wkp{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:14px}.wkp>div{padding:14px 18px}.wkp .a{background:var(--pt)}.wkp .a b{display:block;font:500 26px/1.4 Mitr;color:var(--pd)}.wkp.off .a{background:#f4ede6}.wkp.off .a b{color:var(--mute)}.wkp p{font-weight:600;font-size:17px;line-height:1.9}
+@media(max-width:1060px){.wkg{display:none}.wkm{display:block}.wkh{justify-content:space-between}.wkh h2{order:0}.wkh .xt{order:3}.wkh select{order:4;flex:1}}
 .it{border-top:1.5px dashed var(--line);padding:12px 0;display:grid;gap:8px}.it:first-of-type{border-top:0}.ih{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .rs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rs.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.rs button{border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:600;font-size:14px;min-height:44px;padding:2px}
 .rs .on{color:#fff;background:#23704a}.rs .on[data-r="สาย"]{background:#8a6100}.rs .on[data-r="ไม่ปฏิบัติ"]{background:var(--red)}.rs .on[data-r="ราชการ"],.rs .on[data-r="ลา"]{background:#3b5a8a}
@@ -112,7 +116,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div><div id="paper"></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2569-12-31b';
+const NFC = '/nfc-attendance/', VER = '2569-12-31c';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -131,7 +135,7 @@ const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}<
 
 /* ---------- ข้อมูล / การเรียกเซิร์ฟเวอร์ ---------- */
 let B = null, FAIL = '', NEEDLOGIN = false, BUSY = false, LOG = null;
-const S = { pg: 'home', m: '', d: '', dr: {}, nfc: {}, imp: null, all: false, at: 'imp', ay: '', fs: +LS.get('dt_fs') || 0 };
+const S = { pg: 'home', m: '', w: '', wd: '', d: '', dr: {}, nfc: {}, imp: null, all: false, at: 'imp', ay: '', fs: +LS.get('dt_fs') || 0 };
 const sess = () => LS.get('nfc_sess'), off = () => !!B && B.me.officer, adm = () => !!B && B.me.admin;
 async function api(action, p) {
   if (!API) throw new Error('ยังไม่ได้เชื่อมเซิร์ฟเวอร์');
@@ -183,6 +187,8 @@ const opt = (L, v, h) => (h ? `<option value="">${h}</option>` : '') + L.map(([a
 const pOpt = (v, h) => opt(B.people.filter(x => x.on || x.id === v).map(x => [x.id, x.n + ' ' + x.s]), v, h);
 const months = () => { const a = new Set(B.rows.map(r => (r.e || r.d).slice(0, 7))); return [...a].sort(); };
 const mon = () => { const L = months(), t = today().slice(0, 7); if (!L.includes(S.m)) S.m = L.includes(t) ? t : L[L.length - 1] || t; return S.m; };
+const mon1 = d => add(d, dow(d) ? 1 - dow(d) : -6), span = () => { const L = B.rows.map(r => r.d).sort(); return L.length ? [mon1(L[0]), L[L.length - 1]] : [mon1(today()), today()]; };       // วันจันทร์ของสัปดาห์ · ช่วงที่มีตาราง
+const week = () => { const [lo, hi] = span(); if (!S.w) S.w = mon1(today()); if (S.w < lo) S.w = lo; if (S.w > hi) S.w = mon1(hi); return S.w; };
 const mNav = () => { const L = months(), i = L.indexOf(mon()); return `<div class="dn" style="margin-bottom:14px"><button class="btn" data-m="${L[i - 1] || ''}" ${i > 0 ? '' : 'disabled'} aria-label="เดือนก่อน">‹</button><select id="mm" aria-label="เดือน">${opt(L.map(m => [m, mt(m)]), S.m)}</select><button class="btn" data-m="${L[i + 1] || ''}" ${i < L.length - 1 ? '' : 'disabled'} aria-label="เดือนถัดไป">›</button></div>`; };
 const dayBox = d => { const L = on(d), k = talk(L), w = why(d);
   return (k.length ? k.map(r => `<div class="talk ${isMe(r) ? 'me' : ''}">เวรให้ข้อคิด<b>${esc(nm(r.p))}</b>${r.o ? '<span class="small">แทน ' + esc(nm(r.o)) + '</span> ' : ''}${moved(r)} ${rtag(r.r)}</div>`).join('') : '')
@@ -197,12 +203,17 @@ const V = {
     <section class="card"><h3>เวรครั้งต่อไปของฉัน</h3>${my ? `<div class="talk" style="margin:10px 0 0">เวร${TT(my.t)}<b>วัน${WF[dow(my.e)]}ที่ ${td(my.e)}</b>${moved(my)}</div><button class="link" data-go="mine">ดูเวรของฉันทั้งหมด</button>` : `<p class="muted" style="margin-top:8px">${B.me.pid ? 'ไม่มีเวรข้างหน้าในปีการศึกษานี้' : 'บัญชีนี้ยังไม่ตรงกับชื่อในรายชื่อเวร ให้แจ้งแอดมิน'}</p>`}</section></div>`;
   },
   cal() {
-    const m = mon(), t = today(), D = {}; B.rows.forEach(r => { const d = r.e || r.d; if (d.startsWith(m)) (D[d] = D[d] || []).push(r); if (r.e && r.e !== r.d && r.d.startsWith(m)) D[r.d] = D[r.d] || []; });
-    const one = d => { const L = D[d].filter(r => r.e), gone = D[d].filter(r => !r.e), k = talk(L), w = why(d);
-      if (!L.length) return `<div class="day off"><span class="dd">${wd(d).replace(/ \d{4}$/, '')}</span><span class="kn">${esc(w || 'งดเวร')}</span><span class="ds">${gone.length ? 'งดเวร' : 'เวรเลื่อนไปวันเสาร์'}</span></div>`;
-      const me = L.filter(isMe);
-      return `<div class="day${d === t ? ' now' : ''}"><span class="dd">${wd(d).replace(/ \d{4}$/, '')}${me.length ? ' <span class="tag y">ฉัน</span>' : ''}</span><span class="kn">${k.map(r => esc(nm(r.p)) + (r.o ? ` <span class="small muted">แทน ${esc(PP(r.o).n)}</span>` : '')).join(', ') || '<span class="muted">–</span>'} ${L[0].w ? `<span class="tag y">${esc(L[0].w)}</span>` : ''}</span><span class="ds">${daily(L).map(r => `<span style="white-space:nowrap">${esc(PP(r.p).n)}</span>`).join(' · ')}</span>${off() ? `<button class="btn sm" data-day="${d}">จัดเวร</button>` : ''}</div>`; };
-    return mNav() + `<section class="card"><div class="ch"><h2>${mt(m)}</h2><span class="small muted">ตัวหนา = เวรให้ข้อคิด</span></div>${Object.keys(D).sort().map(one).join('') || '<p class="empty">ไม่มีตารางเวรเดือนนี้</p>'}</section>`;
+    const t = today(), w = week(), D = [0, 1, 2, 3, 4, 5].map(i => add(w, i)), z = D[5], [lo, hi] = span();
+    const X = D.map(d => { const L = on(d), mv = B.rows.find(r => r.d === d && r.e && r.e !== d), y = why(d);
+      return { d, L, off: !L.length, k: talk(L), q: daily(L), me: L.some(isMe), from: (L.find(r => r.w && r.e) || {}).d, t1: mv ? 'วันพระ' : y || (dow(d) === 6 ? 'ไม่มีเวร' : B.rows.some(r => r.d === d) ? 'งดเวร' : 'ไม่มีเวร'), t2: mv ? 'เลื่อนไป ' + wd(mv.e).replace(/ \d{4}$/, '') : y ? 'งดเวร' : '' }; });
+    if (!D.includes(S.wd)) S.wd = D.includes(t) ? t : (X.find(x => !x.off) || X[0]).d;
+    const c = X.find(x => x.d === S.wd), rep = r => r.o ? `<small>แทน ${esc(PP(r.o).n)}</small>` : '', fr = x => x.from ? `<small>แทน ${wd(x.from).replace(/ \d{4}$/, '')} (วันพระ)</small>` : '';
+    const kn = x => x.k.map(r => `<b>${esc(PP(r.p).n)}</b><small>${esc(PP(r.p).s)}${isMe(r) ? ' · เวรของฉัน' : ''}</small>${rep(r)}`).join('') || '<b>–</b>', dn = x => x.q.map(r => `<p><span class="${isMe(r) ? 'wkmy' : ''}">${esc(PP(r.p).n)}</span>${rep(r)}</p>`).join('') || '<p>–</p>';
+    const y = z.slice(0, 4), h = w.slice(0, 7) === z.slice(0, 7) ? +w.slice(8) + ' – ' + td(z) : td(w).replace(w.slice(0, 4) === y ? / \d{4}$/ : /^$/, '') + ' – ' + td(z);
+    return `<div class="wkh"><button class="btn" data-w="${add(w, -7)}" ${w > lo ? '' : 'disabled'} aria-label="สัปดาห์ก่อน">‹</button><h2>${h}</h2><button class="btn" data-w="${add(w, 7)}" ${add(w, 7) <= hi ? '' : 'disabled'} aria-label="สัปดาห์ถัดไป">›</button><button class="btn xt" data-w="${mon1(t)}">สัปดาห์นี้</button><select id="wm" aria-label="ไปที่เดือน">${opt(months().map(m => [m, mt(m)]), (w < months()[0] ? z : D.find(d => months().includes(d.slice(0, 7))) || w).slice(0, 7))}</select></div>
+    <div class="wkg">${X.map(x => `<div class="wkc${x.off ? ' off' : ''}${x.from ? ' sat' : ''}${x.d === t ? ' now' : ''}"><div class="wkt">${WF[dow(x.d)]}<b>${+x.d.slice(8)}</b></div>${x.off ? `<div class="wkk"><b>${esc(x.t1)}</b><small>${esc(x.t2)}</small></div>` : `<div class="wkk${x.k.some(isMe) ? ' wkmy' : ''}"><small>ให้ข้อคิด</small>${kn(x)}${fr(x)}</div><div class="wkd"><small>ประจำวัน</small>${dn(x)}</div>${off() ? `<button class="btn sm" data-day="${x.d}">จัดเวร</button>` : ''}`}</div>`).join('')}</div>
+    <div class="wkm"><div class="wkq">${X.map(x => `<button data-wd="${x.d}" aria-pressed="${x.d === S.wd}" class="${x.d === S.wd ? 'on' : x.off ? 'off' : x.me ? 'mine' : ''}${x.d === t ? ' now' : ''}">${W[dow(x.d)]}<b>${+x.d.slice(8)}</b></button>`).join('')}</div>
+    <div class="wkp${c.off ? ' off' : ''}"><div class="a"><small>วัน${WF[dow(c.d)]}ที่ ${td(c.d)}${c.off ? '' : ' · เวรให้ข้อคิด'}</small>${c.off ? `<b>${esc(c.t1)}</b><small>${esc(c.t2)}</small>` : kn(c) + fr(c)}</div>${c.off ? '' : `<div><small>เวรประจำวัน</small>${dn(c)}</div>`}</div>${off() && !c.off ? `<button class="btn" style="width:100%" data-day="${c.d}">จัดเวร</button>` : ''}</div>`;
   },
   mine() {
     if (!B.me.pid) return '<section class="card"><p class="empty">บัญชีนี้ยังไม่ตรงกับชื่อในรายชื่อเวร ให้แจ้งแอดมินใส่รหัสในหน้าจัดการ</p></section>';
@@ -321,6 +332,8 @@ document.addEventListener('click', e => {
   if (k.go) go(k.go);
   else if (k.rec) goRec(k.rec);
   else if (k.m) { S.m = k.m; draw(); }
+  else if (k.w) { S.w = k.w; S.wd = ''; draw(); }
+  else if (k.wd) { S.wd = k.wd; draw(); }
   else if (k.day) dayDlg(k.day);
   else if (k.ed) edDlg(byId(k.ed));
   else if (k.r) { const r = byId(k.i), o = S.dr[r.i] || { r: r.r, n: r.n }, v = o.r === k.r ? '' : k.r; if (v === r.r) delete S.dr[r.i]; else S.dr[r.i] = { r: v, n: v ? o.n : '' }; draw(); }     // กดซ้ำ = ล้างผล
@@ -342,14 +355,15 @@ const keepImp = () => { const X = S.imp; if (X && $('#ino')) { X.no = val('ino')
 document.addEventListener('submit', e => {
   if (e.target.id === 'cff') { e.preventDefault(); run(async () => { await api('setConf', { late: val('cl'), cut: val('cc'), sr: val('cr'), sc: val('ck') }); toast('บันทึกแล้ว'); await load(); }); }
   if (e.target.id === 'imf') { e.preventDefault(); keepImp(); run(async () => { const X = S.imp, x = await api('import', { file: X.file, no: X.no, term: X.term, year: X.year, daily: X.daily, rows: X.rows.map(r => ({ d: r.d, p: r.p, nn: r.p ? '' : r.nn, ns: r.p ? '' : r.ns })) });
-    S.imp = null; await load(); S.m = x.a.slice(0, 7); go('cal'); toast(`บันทึกแล้ว ให้ข้อคิด ${x.talk} วัน` + (x.daily ? ` · ประจำวัน ${x.daily} รายการ` : '') + (x.people ? ` · เพิ่มคนใหม่ ${x.people} คน` : '') + (x.kept ? ` · คงผลเดิม ${x.kept} วัน` : '')); }); }
+    S.imp = null; await load(); S.w = mon1(x.a); S.wd = x.a; go('cal'); toast(`บันทึกแล้ว ให้ข้อคิด ${x.talk} วัน` + (x.daily ? ` · ประจำวัน ${x.daily} รายการ` : '') + (x.people ? ` · เพิ่มคนใหม่ ${x.people} คน` : '') + (x.kept ? ` · คงผลเดิม ${x.kept} วัน` : '')); }); }
 });
 document.addEventListener('input', e => {
   const t = e.target, k = t.dataset;
   if (k.n) { const r = byId(k.n), o = S.dr[r.i] || { r: r.r, n: r.n }; o.n = t.value; S.dr[r.i] = o; const b = $('#svr'); b.disabled = false; b.parentNode.style.cssText = 'position:sticky;bottom:84px;z-index:3'; b.textContent = `บันทึก ${Object.keys(S.dr).length} รายการ`; }
   if (t.id === 'rd' && t.value) goRec(t.value);
   if (t.id === 'mm') { S.m = t.value; draw(); }
-  if (t.id === 'ay') { S.ay = t.value; S.m = ''; load(); }
+  if (t.id === 'wm') { const f = t.value + '-01', a = B.rows.filter(x => (x.e || x.d) >= f).map(x => x.e || x.d).sort()[0] || f; S.w = mon1(a); S.wd = a; draw(); }
+  if (t.id === 'ay') { S.ay = t.value; S.m = S.w = S.wd = ''; load(); }
   if (k.ip) { const r = S.imp.rows[+k.ip]; r.p = t.value === '+' ? '' : t.value; }
 });
 document.addEventListener('change', e => {
