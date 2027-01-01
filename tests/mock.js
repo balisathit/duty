@@ -13,14 +13,15 @@
     getMaxRows() { return this.max; } insertRowsAfter(a, n) { this.max += n; } setFrozenRows() {}
     getRange(r, c, h, w) { return new Rng(this, r, c, h, w); } appendRow(r) { this.getRange(this.getLastRow() + 1, 1, 1, r.length).setValues([r]); } }
   G.makeGas = (sheets, nfc, ocr) => {
-    const S = {}, cache = {}, files = {}; Object.keys(sheets).forEach(n => { S[n] = new Sheet(n, sheets[n].map(r => r.slice())); }); let fid = 0;
+    const S = {}, cache = {}, files = {}, props = {}; Object.keys(sheets).forEach(n => { S[n] = new Sheet(n, sheets[n].map(r => r.slice())); }); let fid = 0;
     const F = (name, par) => { const id = 'f' + ++fid, f = { id, name, trash: false, getId: () => id, getName: () => f.name, setName(n) { f.name = n; return f; }, setTrashed(v) { f.trash = v; return f; }, getParents: () => { let k = par ? 1 : 0; return { hasNext: () => k > 0, next: () => { k--; return { getId: () => par }; } }; } }; return files[id] = f; };
     const text = s => ({ setMimeType: () => s });
-    return { S, cache, files, env: {
+    return { S, cache, files, props, env: {
+      PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) },
       SpreadsheetApp: { openById: () => ({ getSheetByName: n => S[n] || null, insertSheet: n => S[n] = new Sheet(n, []) }), flush() {} },
       ContentService: { createTextOutput: text, MimeType: { JSON: 1 } }, HtmlService: { createHtmlOutput: s => s }, Logger: { log() {} },
       CacheService: { getScriptCache: () => ({ get: k => cache[k] || null, put: (k, v) => { cache[k] = v; } }) }, LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-      Utilities: { formatDate: fmt, computeDigest: (a, s) => s, DigestAlgorithm: {}, base64Encode: s => 'h' + s, base64Decode: s => s, newBlob: (d, t, n) => ({ d, getName: () => n }) },
+      Utilities: { formatDate: fmt, computeDigest: (a, s) => { s = String(s); let o = ''; for (let k = 1; k < 5; k++) { let h = k * 2654435761 >>> 0; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619 + k * 2) >>> 0; o += h.toString(36).padStart(7, '0'); } return o; }, DigestAlgorithm: {}, Charset: {}, getUuid: () => 'u' + Math.random(), base64Encode: s => 'h' + s, base64Decode: s => s, newBlob: (d, t, n) => ({ d, getName: () => n }) },
       UrlFetchApp: { fetch: (u, o) => ({ getContentText: () => JSON.stringify(nfc(JSON.parse(o.payload))) }) },
       DriveApp: { getFolderById: id => ({ getName: () => 'x', createFile: b => F(b.getName(), id) }), getFileById: id => { if (!files[id]) throw new Error('ไม่พบไฟล์'); return files[id]; } },
       Drive: { Files: { create: (m, b) => { const f = F(m.name, ''); f.src = b.d; return { id: f.id }; } } }, DocumentApp: { openById: id => ({ getBody: () => ({ getText: () => ocr(files[id].src) }) }), create: () => F('x') }
