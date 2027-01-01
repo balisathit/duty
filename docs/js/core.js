@@ -1,6 +1,6 @@
 // งานกิจการนักเรียน: ส่วนกลาง (ล็อกอิน เรียกเซิร์ฟเวอร์ วาดหน้า) · ระบบย่อยอยู่ใน duty.js homeroom.js sangha.js
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2570-01-01e', GS = { Main: '2570-01-01c', Duty: '2570-01-01b', Homeroom: '2570-01-01c', Sangha: '2570-01-01c' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
+const NFC = '/nfc-attendance/', VER = '2570-01-01f', GS = { Main: '2570-01-01c', Duty: '2570-01-01b', Homeroom: '2570-01-01c', Sangha: '2570-01-01c' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -93,7 +93,8 @@ function draw() {
     return;
   }
   if (!pages().some(p => p[0] === S.pg)) S.pg = pages().length ? pages()[0][0] : 'home';
-  sys.innerHTML = [['d', 'วาระเวร<wbr><span style="white-space:nowrap">ประจำวัน</span>', 'home'], ['h', 'เช็คโฮมรูม', hr() ? 'hrec' : 'hroom'], ['s', 'บันทึกกิจสงฆ์', 'sgrec']].map(x => `<button data-go="${x[2]}" class="${sysOf(S.pg) === x[0] ? 'on' : ''}" aria-pressed="${sysOf(S.pg) === x[0]}">${x[1]}</button>`).join('');
+  const can = k => PG.some(p => (p[3] || 'd') === k && (!p[2] || p[2]()));                      // ระบบย่อยที่คนนี้ไม่มีสิทธิ์หรือยังไม่เปิดใช้ ไม่แสดงปุ่ม
+  sys.innerHTML = [['d', 'วาระเวร<wbr><span style="white-space:nowrap">ประจำวัน</span>', 'home'], ['h', 'เช็คโฮมรูม', hr() ? 'hrec' : 'hroom'], ['s', 'บันทึกกิจสงฆ์', 'sgrec']].filter(x => can(x[0])).map((x, i, a) => a.length < 2 ? '' : `<button data-go="${x[2]}" class="${sysOf(S.pg) === x[0] ? 'on' : ''}" aria-pressed="${sysOf(S.pg) === x[0]}">${x[1]}</button>`).join('');
   me.textContent = B.me.name + ' · ' + { admin: 'แอดมิน', exec: 'ผู้บริหาร', rec: 'ผู้บันทึก', teacher: B.me.sign || 'ครู' }[B.me.role];
   const bt = i => pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${i && IC[p[0]] ? ic(p[0]) + `<span>${p[1]}</span>` : p[1]}</button>`).join('');
   nav.innerHTML = pages().length > 1 ? bt(0) : ''; b.style.gridTemplateColumns = `repeat(${pages().length},minmax(0,1fr))`; b.innerHTML = pages().length > 1 ? bt(1) : '';

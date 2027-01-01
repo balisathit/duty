@@ -2,7 +2,7 @@
 Object.assign(S, { gt: '', gm: '', gr: '', gd: {}, gf: null, gi: null, gs: 'room' });
 let G = null, GERR = '', GW = false;                                            // ข้อมูลของภาคที่เปิดอยู่
 const sg = () => !!B && !!B.me.sg;
-PG.push(['sgrec', 'กรอกยอดขาด', sg, 's'], ['sgsum', 'สรุปและพิมพ์', sg, 's'], ['sgset', 'ตั้งค่า', sg, 's'], ['sangha', 'กิจสงฆ์', () => !sg(), 's']);
+PG.push(['sgrec', 'กรอกยอดขาด', sg, 's'], ['sgsum', 'สรุปและพิมพ์', sg, 's'], ['sgset', 'ตั้งค่า', sg, 's'], ['sangha', 'กิจสงฆ์', () => !sg() && adm(), 's']);
 const gT = () => { if (!S.gt) S.gt = B.hr && B.hr.now && B.ay === B.hr.now.y ? B.hr.now.t : today().slice(5) >= '05-01' && today().slice(5) < '11-01' ? '1' : '2'; return S.gt; };
 const gSite = ['', 'สวนดอก', 'ดอนจั่น', 'แม่อีด'], gNm = r => r.n + (r.s ? ' ' + r.s : ''), gOn = () => G.rooms.filter(r => r.on), gSt = id => G.st.filter(x => x.r === id && x.on), gFn = x => x.n + (x.l ? ' ' + x.l : '');
 const gAb = (u, m) => G.ix[u + '|' + m], gMo = m => G.months.find(x => x.m === m), gM3 = m => M[+m.slice(5) - 1];

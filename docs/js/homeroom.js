@@ -1,7 +1,7 @@
 // งานกิจการนักเรียน: เช็คโฮมรูม
 Object.assign(S, { ht: '', hw: 0, hd: {}, hm: '', him: null, hh: '', hday: '', hf: {}, fv: null });
 const hr = () => !!B && !!B.hr && B.me.hr, sgn = () => !!B && !!B.hr && B.me.sign || '', hv = () => hr() || !!sgn();       // ผู้กรอก / ผู้ตรวจ
-PG.push(['hroom', 'ห้องของฉัน', () => !hv(), 'h'], ['hsign', 'รับรอง', () => hv() && B.hr.online, 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', hv, 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h']);
+PG.push(['hroom', 'ห้องของฉัน', () => !hv() && (B.hr ? B.hr.rooms.some(r => r.on) : adm()), 'h'], ['hsign', 'รับรอง', () => hv() && B.hr.online, 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', hv, 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h']);
 const HRS = ['ส่ง', 'ส่งช้า', 'ไม่ส่ง'], HV = { 'ส่ง': 100, 'ส่งช้า': 50, 'ไม่ส่ง': 0 }, SITES = ['', 'สวนดอก', 'ดอนจั่น', 'แม่อีด'];
 const hT = () => { const c = B.hr.now; if (!S.ht) S.ht = B.ay === c.y ? c.t : '1'; return S.ht; }, hTerm = t => B.hr.terms[t || hT()], hMon = (w, t) => add(hTerm(t).a, (w - 1) * 7);
 const hLast = t => Math.max(0, Math.min(hTerm(t).n, Math.floor((new Date(today()) - new Date(hTerm(t).a)) / 6048e5) + 1)), hW = () => { const m = Math.max(1, hLast()); if (!S.hw || S.hw > m) S.hw = m; return S.hw; };   // สัปดาห์ล่าสุดที่เริ่มแล้ว

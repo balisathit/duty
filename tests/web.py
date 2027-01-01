@@ -33,7 +33,12 @@ with sync_playwright() as p:
                 for a in ('ppl', 'cfg', 'log'):
                     pg.click(f'[data-at={a}]'); pg.wait_for_timeout(200)
                     if pg.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: over.append(a)
-            pg.click('#sys button:nth-child(3)'); pg.wait_for_selector('text=ใช้ได้เฉพาะผู้กรอก' if who != 'a' else 'text=นำเข้ารายชื่อ'); pg.click('#sys button:nth-child(2)'); pg.wait_for_timeout(100)
+            if who == 'a': pg.click('#sys button:nth-child(3)'); pg.wait_for_selector('text=นำเข้ารายชื่อ'); pg.click('#sys button:nth-child(2)'); pg.wait_for_timeout(100)
+            else:
+                if pg.locator('#sys button').count(): err.append('เห็นปุ่มระบบที่ไม่มีสิทธิ์')
+                for z in ('hform', 'hsign', 'hset', 'sgrec', 'sangha'):
+                    pg.goto(U + '#' + z); pg.reload(); pg.wait_for_selector('.card h2')
+                    if pg.evaluate('location.hash') and pg.locator('#hff,#hof,#gof,[data-gu],[data-hsg]').count(): err.append('เปิด ' + z + ' ตรงได้')
             if pg.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: over.append('sys')
             ok(f'{w}px สิทธิ์ {who}: {len(P)} หน้า', not err and not over and len(P) == n, (err, over, P)); c.close()
     c = b.new_context(viewport={'width': 390, 'height': 800}); pg = c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e))); pg.goto(U); ok('ยังไม่ล็อกอิน เห็นปุ่ม LINE', pg.is_visible('#li'))
