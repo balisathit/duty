@@ -1,7 +1,7 @@
 // งานกิจการนักเรียน: วาระเวรประจำวัน
 Object.assign(S, { m: '', w: '', wd: '', d: '', dr: {}, nfc: {}, imp: null, at: 'imp' });
 let LOG = null;
-const TAP = false;                                                              // ดึงเวลาแตะบัตร/การลาจากระบบลงเวลามาช่วยกรอก · ปิดไว้ก่อน ผู้บันทึกกรอกเอง · จะเปิดให้เปลี่ยนเป็น true
+const TAP = false;                                                              // เวลาแตะบัตรจากระบบลงเวลา ปิดไว้ก่อน ผู้บันทึกกดผลเอง · จะเปิดให้เปลี่ยนเป็น true · การลา/ไปราชการยังแสดงเสมอ
 PG.push(['home', 'วันนี้'], ['cal', 'ตารางเวร'], ['mine', 'เวรของฉัน'], ['rec', 'บันทึกผล', off], ['sum', 'สรุป', off], ['adm', 'จัดการ', off]);
 const put = L => { L.forEach(x => { const i = B.rows.findIndex(r => r.i === x.i); if (i >= 0) B.rows[i] = x; }); save(); };
 const on = d => B.rows.filter(r => r.e === d), talk = L => L.filter(r => r.t === 'k'), daily = L => L.filter(r => r.t === 'd');
@@ -59,11 +59,11 @@ Object.assign(V, {
   rec() {
     const q = todo(); if (!S.d) S.d = on(today()).length ? today() : (q.length ? q[q.length - 1][0] : today());
     const d = S.d, L = [...daily(on(d)), ...talk(on(d))], N = S.nfc[d], dr = i => S.dr[i], fut = d > today(), late = B.conf.late;
-    const hint = r => { const x = N && N.m && N.m[r.p]; if (!x) return N && N.m ? '<span class="tag">ไม่พบในระบบลงเวลา</span>' : ''; return (x.l ? `<span class="tag b">${esc(x.l)}${x.part && x.part !== 'เต็มวัน' ? ' ' + esc(x.part) : ''}</span> ` : '') + (x.ex ? '<span class="tag">ไม่ต้องแตะบัตร</span>' : x.t ? `<span class="tag ${r.t === 'd' && x.t > late ? 'y' : 'g'}">แตะบัตร ${x.t}</span>` : x.l ? '' : '<span class="tag r">ยังไม่แตะบัตร</span>'); };
+    const hint = r => { const x = N && N.m && N.m[r.p]; if (!x) return TAP && N && N.m ? '<span class="tag">ไม่พบในระบบลงเวลา</span>' : ''; return (x.l ? `<span class="tag b">${esc(x.l)}${x.part && x.part !== 'เต็มวัน' ? ' ' + esc(x.part) : ''}</span> ` : '') + (!TAP ? '' : x.ex ? '<span class="tag">ไม่ต้องแตะบัตร</span>' : x.t ? `<span class="tag ${r.t === 'd' && x.t > late ? 'y' : 'g'}">แตะบัตร ${x.t}</span>` : x.l ? '' : '<span class="tag r">ยังไม่แตะบัตร</span>'); };
     const it = r => { const v = dr(r.i) ? dr(r.i).r : r.r, n = dr(r.i) ? dr(r.i).n : r.n; return `<div class="it"><div class="ih"><b>${esc(nm(r.p))}${r.o ? ` <span class="small muted">แทน ${esc(PP(r.o).n)}</span>` : ''}</b><span>${hint(r)}</span></div><div class="rs ${r.t === 'k' ? 'k4' : ''}">${(r.t === 'k' ? RS.filter(x => x !== 'สาย') : RS).map(x => `<button data-r="${x}" data-i="${r.i}" class="${v === x ? 'on' : ''}" aria-pressed="${v === x}" ${fut && x !== 'ลา' && x !== 'ราชการ' ? 'disabled' : ''}>${x}</button>`).join('')}</div>${v && v !== 'ปฏิบัติ' ? `<input data-n="${r.i}" maxlength="150" placeholder="หมายเหตุ (ถ้ามี)" value="${esc(n || '')}">` : ''}</div>`; };
     const ch = L.filter(r => dr(r.i)).length, left = L.filter(r => !(dr(r.i) ? dr(r.i).r : r.r)).length;
     return `<div class="two"><div><section class="card"><div class="dn"><button class="btn" data-rec="${add(d, -1)}" aria-label="วันก่อน">‹</button>${date('rd', d)}<button class="btn" data-rec="${add(d, 1)}" aria-label="วันถัดไป">›</button></div></section>
-    ${L.length ? `<section class="card"><div class="ch"><h2>เวรประจำวัน</h2>${TAP && left && !fut ? '<button class="btn sm" id="fill">เติมให้อัตโนมัติ</button>' : ''}</div>${!TAP ? '' : N && N.err ? `<p class="small" style="color:var(--red)">ดึงเวลาแตะบัตรไม่ได้: ${esc(N.err)}</p>` : !N ? '<p class="small muted"><span class="spin"></span> กำลังดึงเวลาแตะบัตร</p>' : ''}${daily(L).map(it).join('') || '<p class="empty">ไม่มี</p>'}</section>
+    ${L.length ? `<section class="card"><div class="ch"><h2>เวรประจำวัน</h2>${TAP && left && !fut ? '<button class="btn sm" id="fill">เติมให้อัตโนมัติ</button>' : ''}</div>${N && N.err ? `<p class="small" style="color:var(--red)">ดึง${TAP ? 'เวลาแตะบัตร' : 'ข้อมูลการลา'}ไม่ได้: ${esc(N.err)}</p>` : !N ? `<p class="small muted"><span class="spin"></span> กำลังดึง${TAP ? 'เวลาแตะบัตร' : 'ข้อมูลการลา'}</p>` : ''}${daily(L).map(it).join('') || '<p class="empty">ไม่มี</p>'}</section>
     <section class="card"><h2>เวรให้ข้อคิด</h2>${talk(L).map(it).join('') || '<p class="empty">ไม่มี</p>'}</section>
     <div style="${ch ? 'position:sticky;bottom:84px;z-index:3' : ''}"><button class="btn pri" id="svr" style="width:100%" ${ch ? '' : 'disabled'}>${ch ? `บันทึก ${ch} รายการ` : left ? 'เลือกผลก่อนบันทึก' : 'บันทึกครบแล้ว'}</button></div><div id="fe" style="margin-top:10px"></div>` : `<section class="card">${dayBox(d)}</section>`}</div>
     <section class="card"><h3>วันที่ยังบันทึกไม่ครบ</h3>${q.length ? q.slice().reverse().slice(0, 30).map(([x, n]) => `<div class="set"><span><b>${wd(x)}</b> <span class="small muted">เหลือ ${n} รายการ</span></span><button class="btn sm" data-rec="${x}">เปิด</button></div>`).join('') : '<p class="empty">บันทึกครบทุกวันแล้ว</p>'}</section></div>`;
@@ -129,7 +129,7 @@ function pDlg(id) {
   $('#pf').onsubmit = e => { e.preventDefault(); run(async () => { await api('setPerson', { id: p.id, n: val('pn'), s: val('ps'), dow: val('pd'), job: val('pj'), nfc: val('pc'), on: $('#po').checked }); dlg.close(); toast('บันทึกแล้ว'); await load(); }); };
 }
 function goRec(d) { if (S.d !== d && Object.keys(S.dr).length) { if (!confirm('ยังไม่ได้บันทึกผลที่เลือกไว้ เปลี่ยนวันหรือไม่')) return draw(); S.dr = {}; } S.d = d; S.pg = 'rec'; history.replaceState(null, '', '#rec'); draw(); }
-async function getNfc(d) { if (!TAP || d in S.nfc || !on(d).length) return; S.nfc[d] = null; let r; try { r = await api('nfc', { d }); } catch (e) { r = { err: e.message }; } S.nfc[d] = r; if (S.pg === 'rec' && S.d === d && !(document.activeElement && document.activeElement.dataset.n)) draw(); }
+async function getNfc(d) { if (d in S.nfc || !on(d).length) return; S.nfc[d] = null; let r; try { r = await api('nfc', { d }); } catch (e) { r = { err: e.message }; } S.nfc[d] = r; if (S.pg === 'rec' && S.d === d && !(document.activeElement && document.activeElement.dataset.n)) draw(); }
 const keepImp = () => { const X = S.imp; if (X && $('#imf')) { X.no = val('ino'); X.term = val('ite'); X.year = val('iyr'); X.daily = $('#idl').checked; } };
 
 MOD.push({
