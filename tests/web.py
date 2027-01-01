@@ -13,6 +13,7 @@ const g = makeGas(DATA.sheets, NFC, () => window.HO ? o : t), A = loadGas(''' + 
 window.fetch = (u, o) => new Promise(ok => setTimeout(() => ok({ json: async () => JSON.parse(A.doPost({ postData: { contents: o.body } })) }), 60)); }
 </script>'''
 c = open(T + '/js/core.js', encoding='utf8').read(); open(T + '/js/core.js', 'w', encoding='utf8').write(re.sub(r"const API = '[^']*'", "const API = 'x'", c))
+c = open(T + '/js/duty.js', encoding='utf8').read(); assert 'const TAP = false;' in c; open(T + '/js/duty.js', 'w', encoding='utf8').write(c.replace('const TAP = false;', 'const TAP = !!window.TAP_;'))      # ปิดเป็นค่าเริ่มต้น ข้อทดสอบเปิดเองเพื่อไม่ให้ของเดิมพัง
 h = open(T + '/index.html', encoding='utf8').read(); h = h.replace('<body>', '<body>' + shim, 1); open(T + '/index.html', 'w', encoding='utf8').write(h)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -42,7 +43,8 @@ with sync_playwright() as p:
             if pg.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: over.append('sys')
             ok(f'{w}px สิทธิ์ {who}: {len(P)} หน้า', not err and not over and len(P) == n, (err, over, P)); c.close()
     c = b.new_context(viewport={'width': 390, 'height': 800}); pg = c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e))); pg.goto(U); ok('ยังไม่ล็อกอิน เห็นปุ่ม LINE', pg.is_visible('#li'))
-    pg.evaluate("localStorage.setItem('nfc_sess','b'.repeat(48))"); pg.goto(U + '#rec'); pg.reload(); pg.wait_for_selector('#fill'); pg.wait_for_selector('text=แตะบัตร 07:55')
+    pg.evaluate("localStorage.setItem('nfc_sess','b'.repeat(48))"); pg.goto(U + '#rec'); pg.reload(); pg.wait_for_selector('#svr'); pg.wait_for_timeout(300); ok('ปิดการดึงเวลาแตะบัตร', 'แตะบัตร' not in pg.inner_text('#app') and not pg.locator('#fill').count() and pg.locator('.rs').count() == 3, pg.inner_text('#app')[:300]); pg.click('.rs:not(.k4) [data-r="ปฏิบัติ"] >> nth=0'); pg.click('#svr'); pg.wait_for_function("G_.S['เวร'].d.filter(r=>r[1]==='2026-11-20'&&r[5]==='ปฏิบัติ').length===1"); ok('กดเลือกผลเองแล้วบันทึกได้', True)
+    pg.add_init_script('window.TAP_=1'); pg.reload(); pg.wait_for_selector('#fill'); pg.wait_for_selector('text=แตะบัตร 07:55')
     pg.click('#fill'); pg.click('.k4 [data-r="ปฏิบัติ"]'); pg.click('#svr'); pg.wait_for_selector('text=บันทึกครบแล้ว'); ok('เติมอัตโนมัติ + บันทึกผล', pg.evaluate("G_.S['เวร'].d.filter(r=>r[1]==='2026-11-20'&&r[5]).length") == 3, pg.evaluate("G_.S['เวร'].d.filter(r=>r[1]==='2026-11-20')"))
     pg.click('.k4 [data-r="ปฏิบัติ"]'); pg.click('#svr'); pg.wait_for_selector('text=เลือกผลก่อนบันทึก'); ok('กดซ้ำ = ล้างผล', pg.evaluate("G_.S['เวร'].d.filter(r=>r[1]==='2026-11-20'&&r[5]).length") == 2)
     pg.click('#bnav [data-go=cal]'); ok('ตารางเวรเปิดที่สัปดาห์นี้ วันนี้ถูกเลือก', pg.get_attribute('[data-wd="2026-11-20"]', 'aria-pressed') == 'true')
