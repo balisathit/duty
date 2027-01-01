@@ -1,6 +1,6 @@
-// ระบบฝ่ายกิจการนักเรียน: ส่วนกลาง (ล็อกอิน เรียกเซิร์ฟเวอร์ วาดหน้า) · ระบบย่อยอยู่ใน duty.js และ homeroom.js
+// งานกิจการนักเรียน: ส่วนกลาง (ล็อกอิน เรียกเซิร์ฟเวอร์ วาดหน้า) · ระบบย่อยอยู่ใน duty.js และ homeroom.js
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2570-01-01b', GS = { Main: '2570-01-01b', Duty: '2570-01-01b', Homeroom: '2570-01-01b' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
+const NFC = '/nfc-attendance/', VER = '2570-01-01c', GS = { Main: '2570-01-01b', Duty: '2570-01-01b', Homeroom: '2570-01-01b' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];

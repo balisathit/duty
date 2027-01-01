@@ -1,4 +1,4 @@
-// ระบบฝ่ายกิจการนักเรียน: เช็คโฮมรูม
+// งานกิจการนักเรียน: เช็คโฮมรูม
 Object.assign(S, { ht: '', hw: 0, hd: {}, hm: '', him: null, hh: '', hday: '', hf: {}, fv: null });
 const hr = () => !!B && !!B.hr && B.me.hr, sgn = () => !!B && !!B.hr && B.me.sign || '', hv = () => hr() || !!sgn();       // ผู้กรอก / ผู้ตรวจ
 PG.push(['hroom', 'ห้องของฉัน', () => !hv(), 'h'], ['hsign', 'รับรอง', () => hv() && B.hr.online, 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', hv, 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h'], ['sangha', 'กิจสงฆ์', null, 's']);
