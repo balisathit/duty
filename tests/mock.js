@@ -26,5 +26,5 @@
       Drive: { Files: { create: (m, b) => { const f = F(m.name, ''); f.src = b.d; return { id: f.id }; } } }, DocumentApp: { openById: id => ({ getBody: () => ({ getText: () => ocr(files[id].src) }) }), create: () => F('x') }
     } };
   };
-  G.loadGas = (src, env) => { const k = Object.keys(env); return new Function(...k, src + '\n;return {doPost,parseOrder_,eff_,people_,duty_,setup};')(...k.map(x => env[x])); };
+  G.loadGas = (src, env) => { const k = Object.keys(env); return new Function(...k, src + '\n;return {doPost,parseOrder_,hrParse_,eff_,people_,duty_,setup};')(...k.map(x => env[x])); };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

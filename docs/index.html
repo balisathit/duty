@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ระบบเวรครู — โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</title>
+<title>ระบบฝ่ายกิจการนักเรียน — โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</title>
 <meta name="theme-color" content="#a8480b">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.png">
@@ -44,8 +44,9 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stro
 @media(max-width:800px){.tabs{display:none}.bnav{display:grid}main{padding-bottom:120px}header{padding-block:9px 10px}.hd{gap:10px}.hd img{width:42px;height:42px}.hd h1{font-size:18px}.hd p{font-size:12.5px;line-height:1.35}.pr{margin-top:7px}.pr .pill{font-size:12.5px;padding:1px 11px;min-height:30px}}
 </style>
 <div class="demo" id="test" hidden></div>
-<header><div class="hd"><img src="logo.png" alt="ตราโรงเรียน"><div><h1>ระบบเวรครู</h1><p>โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</p></div><button class="pill g" id="fs" aria-label="ขนาดตัวหนังสือ">ก ก+</button></div>
+<header><div class="hd"><img src="logo.png" alt="ตราโรงเรียน"><div><h1>ระบบฝ่ายกิจการนักเรียน</h1><p>โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</p></div><button class="pill g" id="fs" aria-label="ขนาดตัวหนังสือ">ก ก+</button></div>
 <div class="pr"><button class="pill" id="me" hidden></button></div></header>
+<nav class="sys" id="sys" aria-label="ระบบย่อย"></nav>
 <nav class="tabs" id="tabs"></nav>
 <style>
 .card{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
@@ -109,6 +110,15 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:0 9px;line-height:1.7;background:var(--soft);white-space:nowrap}.tag.g{background:#d9efe2;color:#175235}.tag.y{background:var(--goldt);color:#6e4d00}.tag.r{background:var(--redt);color:#922}.tag.b{background:#dfe8f6;color:#2c4770}
 .tb{width:100%;border-collapse:collapse;font-size:15px}.tb th{font-weight:600;text-align:center;background:var(--soft);padding:7px 5px;font-size:14px}.tb td{padding:8px 5px;border-top:1.5px dashed var(--line);text-align:center}.tb td:nth-child(2),.tb th:nth-child(2){text-align:left}.tw{overflow-x:auto}.tw .tb{min-width:560px}
 .dn{display:flex;align-items:center;gap:8px}.dn .dw{flex:1}.imp{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 0;border-top:1.5px dashed var(--line)}.imp select{min-height:42px;padding:4px 10px}.imp .fl2{grid-column:2;font-size:13.5px;color:#6e4d00}@media(max-width:520px){.imp{grid-template-columns:100px minmax(0,1fr)}}
+
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:calc(1180px + 8vw);margin:14px auto 0;padding:0 max(4vw,16px)}.sys:empty{display:none}
+.sys button{border:var(--bw) solid var(--ink);border-radius:16px;background:#fff;min-height:50px;padding:5px 6px;font:500 clamp(13.5px,3.7vw,18px)/1.25 Mitr;box-shadow:0 3px 0 var(--ink)}.sys .on{background:var(--gold)}.sys small{display:block;font:400 12px/1.3 Plex,sans-serif;color:var(--mute)}
+.hit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 14px;align-items:center;border-top:1.5px dashed var(--line);padding:10px 0}.hit:first-of-type{border-top:0}.hit>input{grid-column:1/-1}.hit .rs{grid-template-columns:repeat(3,minmax(0,1fr))}.hit small{display:block;color:var(--mute);font-size:14px}@media(max-width:620px){.hit{grid-template-columns:minmax(0,1fr)}}
+.rs .on[data-hr="ส่งช้า"]{background:#8a6100}.rs .on[data-hr="ไม่ส่ง"]{background:var(--red)}
+.hwk{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center}.hwk h2{font-size:22px}.hdy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.hdy button{border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:62px;padding:3px 0;font-size:13.5px;line-height:1.35}.hdy b{display:block;font:500 20px/1.3 Mitr}.hdy .ok{background:#d9efe2}.hdy .on{background:var(--p);color:#fff}.hdy :disabled{background:#f4ede6;color:var(--mute);cursor:default}
+textarea{font:inherit;font-weight:400;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%;resize:vertical;line-height:1.6}.hn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.hn label{align-content:end}.hn input{text-align:center}@media(max-width:620px){.hn{grid-template-columns:repeat(2,minmax(0,1fr))}.hn :first-child{grid-column:1/-1}}
+.hrm{display:flex;align-items:center;gap:12px;border-top:1.5px dashed var(--line);padding:9px 0}.hrm:first-of-type{border-top:0}.hrm>label{display:flex;gap:12px;align-items:center;flex:1;min-height:44px;cursor:pointer}.hrm small{display:block;color:var(--mute);font-size:14px}.hrm .btn{flex:none}.hst{font:500 16px/1.4 Mitr;color:var(--pd);margin:14px 0 2px}
+.him{display:grid;grid-template-columns:28px minmax(0,110px) minmax(0,130px) minmax(0,1fr);gap:6px 10px;align-items:center;border-top:1.5px dashed var(--line);padding:9px 0}.him .fl2{grid-column:2/-1;font-size:13.5px;color:#6e4d00}@media(max-width:620px){.him{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.him select[data-hp]{grid-column:2/-1}}
 @media print{@page{size:A4 portrait;margin:14mm 12mm}#paper{font:15px/1.35 "TH Sarabun New","TH SarabunPSK","TH Sarabun PSK",Sarabun,Plex,sans-serif!important}#paper h1{font:700 21px/1.3 "TH Sarabun New","TH SarabunPSK",Sarabun,Plex,sans-serif}#paper p{font-size:17px}#paper td,#paper th{padding:2px 5px}#paper .c{text-align:center}#paper .sg{display:flex;justify-content:space-around;margin-top:34px;text-align:center;break-inside:avoid}#paper table{table-layout:auto}#paper tr{break-inside:avoid}}
 </style>
 <main id="app"></main>
@@ -116,7 +126,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div><div id="paper"></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2569-12-31d';
+const NFC = '/nfc-attendance/', VER = '2570-01-01a';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -129,13 +139,15 @@ const LS = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { 
 const IC = {
   home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>', cal: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
   mine: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', rec: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>', sum: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  hroom: '<path d="M4 20V5l8-2 8 2v15"/><path d="M9 20v-5h6v5M8 9h2M14 9h2"/>', hrec: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="m9 11 2 2 4-4"/>', hsum: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  hform: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>', hset: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   adm: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- ข้อมูล / การเรียกเซิร์ฟเวอร์ ---------- */
 let B = null, FAIL = '', NEEDLOGIN = false, BUSY = false, LOG = null;
-const S = { pg: 'home', m: '', w: '', wd: '', d: '', dr: {}, nfc: {}, imp: null, all: false, at: 'imp', ay: '', fs: +LS.get('dt_fs') || 0 };
+const S = { pg: 'home', m: '', w: '', wd: '', d: '', dr: {}, nfc: {}, imp: null, all: false, at: 'imp', ay: '', fs: +LS.get('dt_fs') || 0, ht: '', hw: 0, hd: {}, hm: '', him: null, hh: '', hday: '', hf: {}, fv: null };
 const sess = () => LS.get('nfc_sess'), off = () => !!B && B.me.officer, adm = () => !!B && B.me.admin;
 async function api(action, p) {
   if (!API) throw new Error('ยังไม่ได้เชื่อมเซิร์ฟเวอร์');
@@ -156,7 +168,7 @@ async function load() {
   catch (e) { if (!NEEDLOGIN) { if (B) toast(e.message); else { FAIL = e.message; draw(); } } }
   $('#upd').hidden = true;
 }
-const dirty = () => Object.keys(S.dr).length > 0 || !!S.imp;
+const dirty = () => unsaved() || !!S.imp || !!S.him, unsaved = () => Object.keys(S.dr).length > 0 || Object.keys(S.hd).length > 0 || !!S.fv, toss = () => { S.dr = {}; S.hd = {}; S.fv = null; };
 const put = L => { L.forEach(x => { const i = B.rows.findIndex(r => r.i === x.i); if (i >= 0) B.rows[i] = x; }); save(); };
 let tt; const toast = t => { const e = $('#toast'); e.textContent = t; if (dlg.open) dlg.append(e); else document.body.append(e); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 3800); };
 
@@ -180,8 +192,10 @@ const pc = v => v === null ? '–' : (Math.round(v * 10) / 10).toString();
 const todo = () => { const t = today(), o = {}; B.rows.forEach(r => { if (r.e && r.e <= t && !r.r) o[r.e] = (o[r.e] || 0) + 1; }); return Object.keys(o).sort().map(d => [d, o[d]]); };
 
 /* ---------- หน้า ---------- */
-const PG = [['home', 'วันนี้'], ['cal', 'ตารางเวร'], ['mine', 'เวรของฉัน'], ['rec', 'บันทึกผล', off], ['sum', 'สรุป', off], ['adm', 'จัดการ', off]];
-const pages = () => PG.filter(p => !p[2] || p[2]());
+const PG = [['home', 'วันนี้'], ['cal', 'ตารางเวร'], ['mine', 'เวรของฉัน'], ['rec', 'บันทึกผล', off], ['sum', 'สรุป', off], ['adm', 'จัดการ', off],
+  ['hroom', 'ห้องของฉัน', () => !hr(), 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', () => hr(), 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h'], ['sangha', 'กิจสงฆ์', null, 's']];
+const hr = () => !!B && !!B.hr && B.me.hr, sysOf = p => (PG.find(x => x[0] === p) || [])[3] || 'd';
+const pages = all => PG.filter(p => (all || (p[3] || 'd') === sysOf(S.pg)) && (!p[2] || p[2]()));
 const date = (id, v) => `<span class="dw"><input type="date" id="${id}" value="${esc(v || '')}"><span><span>${v ? wd(v) : td(v)}</span>${ic('cal')}</span></span>`;
 const opt = (L, v, h) => (h ? `<option value="">${h}</option>` : '') + L.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
 const pOpt = (v, h) => opt(B.people.filter(x => x.on || x.id === v).map(x => [x.id, x.n + ' ' + x.s]), v, h);
@@ -244,6 +258,131 @@ const V = {
     return `<div class="seg">${T.map(x => `<button data-at="${x[0]}" class="${S.at === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>` + A[S.at]();
   }
 };
+
+/* ========================= เช็คโฮมรูม ========================= */
+const HRS = ['ส่ง', 'ส่งช้า', 'ไม่ส่ง'], HV = { 'ส่ง': 100, 'ส่งช้า': 50, 'ไม่ส่ง': 0 }, SITES = ['', 'สวนดอก', 'ดอนจั่น', 'แม่อีด'];
+const hT = () => { const c = B.hr.now; if (!S.ht) S.ht = B.ay === c.y ? c.t : '1'; return S.ht; }, hTerm = t => B.hr.terms[t || hT()], hMon = (w, t) => add(hTerm(t).a, (w - 1) * 7);
+const hLast = t => Math.max(0, Math.min(hTerm(t).n, Math.floor((new Date(today()) - new Date(hTerm(t).a)) / 6048e5) + 1)), hW = () => { const m = Math.max(1, hLast()); if (!S.hw || S.hw > m) S.hw = m; return S.hw; };   // สัปดาห์ล่าสุดที่เริ่มแล้ว
+const hRooms = t => B.hr.rooms.filter(r => r.t === (t || hT())), hGet = (h, w) => B.hr.rows.find(x => x.h === h && x.w === w), hNm = r => r.n + (r.s ? ' ' + r.s : ''), hCo = r => r.co.length ? ' · ร่วม ' + r.co.map(x => PP(x).n).join(', ') : '';
+// วันที่มีโฮมรูมของสัปดาห์: วันทำงาน จ.–ศ. และวันเสาร์ที่เรียนแทนวันพระ [วันที่, ใช้ตารางเรียนของวันที่เท่าไร]
+const hDays = a => { const L = []; let p = 0; for (let i = 0; i < 5; i++) { const d = add(a, i), y = why(d); if (!y) L.push([d, i + 1]); else if (y.includes('วันพระ')) p = p || i + 1; } const s = add(a, 5); if (p && !why(s)) L.push([s, p]); return L; };
+const hClosed = w => !hDays(hMon(w)).length, hRange = w => { const a = hMon(w), b = add(a, 4); return (a.slice(0, 7) === b.slice(0, 7) ? +a.slice(8) : td(a).replace(a.slice(0, 4) === b.slice(0, 4) ? / \d{4}$/ : /^$/, '')) + '–' + td(b); };
+const hPct = L => L.length ? L.reduce((a, x) => a + HV[x.r], 0) / L.length : null, hTag = v => v ? `<span class="tag ${{ 'ส่ง': 'g', 'ส่งช้า': 'y' }[v] || 'r'}">${v}</span>` : '';
+const hMonths = () => { const o = []; for (let w = 1; w <= hTerm().n; w++) { const m = hMon(w).slice(0, 7); if (!o.includes(m)) o.push(m); } return o; }, hWeeks = m => Array.from({ length: hTerm().n }, (_, i) => i + 1).filter(w => m === 'all' || hMon(w).startsWith(m));
+const hTSel = () => `<div class="seg" role="group" aria-label="ภาคเรียน">${['1', '2'].map(t => `<button data-ht="${t}" class="${hT() === t ? 'on' : ''}" aria-pressed="${hT() === t}">ภาคเรียนที่ ${t}</button>`).join('')}</div>`;
+const hWNav = () => { const w = hW(); return `<div class="hwk"><button class="btn" data-hw="${w - 1}" ${w > 1 ? '' : 'disabled'} aria-label="สัปดาห์ก่อน">‹</button><div><h2>สัปดาห์ที่ ${w}</h2><p class="muted small">${hRange(w)}</p></div><button class="btn" data-hw="${w + 1}" ${w < hLast() ? '' : 'disabled'} aria-label="สัปดาห์ถัดไป">›</button></div>`; };
+const bySite = (L, f) => [...new Set(L.map(r => r.s))].map((s, i, a) => (a.length > 1 ? `<p class="hst">${s ? 'ห้องเรียนวัด' + esc(s) : 'โรงเรียนหลัก'}</p>` : '') + L.filter(r => r.s === s).map(f).join('')).join('');
+const hWait = '<section class="card"><p class="empty">ส่วนเช็คโฮมรูมกำลังรอแอดมินอัปเดตเซิร์ฟเวอร์</p></section>', hNone = () => `<section class="card"><p class="empty">ยังไม่มีห้องที่ต้องเช็คในภาคเรียนนี้</p>${hr() ? '<p style="text-align:center"><button class="btn pri" data-go="hset">นำเข้าคำสั่งครูที่ปรึกษา</button></p>' : ''}</section>`;
+const hLeft = w => hRooms().filter(r => r.on && !hGet(r.id, w)).length;
+function hSums(m) { const W = hWeeks(m); return { W, L: hRooms().map(r => { const a = B.hr.rows.filter(x => x.h === r.id && W.includes(x.w)), c = v => a.filter(x => x.r === v).length; return { r, a, c1: c('ส่ง'), c2: c('ส่งช้า'), c3: c('ไม่ส่ง'), v: hPct(a) }; }).filter(x => x.r.on || x.a.length) }; }
+const hMo = () => { const L = hMonths(), t = hMon(hW()).slice(0, 7); if (S.hm !== 'all' && !L.includes(S.hm)) S.hm = L.includes(t) ? t : L[0]; return S.hm; };
+Object.assign(V, {
+  sangha: () => '<section class="card"><h2>สถิติสรุปกิจสงฆ์</h2><p class="empty">ระบบนี้ยังไม่เปิดใช้ กำลังเตรียมทำเป็นลำดับถัดไป</p></section>',
+  hroom() {
+    if (!B.hr) return hWait; const L = hRooms().filter(r => r.on);
+    if (!B.hr.rooms.length) return '<section class="card"><p class="empty">บัญชีนี้ไม่ได้เป็นครูที่ปรึกษาของห้องที่เช็คในปีการศึกษานี้</p></section>';
+    return hTSel() + (L.map(r => { const a = B.hr.rows.filter(x => x.h === r.id).sort((x, y) => y.w - x.w), c = v => a.filter(x => x.r === v).length;
+      return `<section class="card"><h2>${esc(hNm(r))}</h2><p class="muted small" style="margin-bottom:10px">${esc(nm(r.p))}${esc(hCo(r))}</p><div class="kp"><div class="k">ร้อยละภาคนี้<b>${pc(hPct(a))}</b></div><div class="k">ส่ง<b>${c('ส่ง')}</b></div><div class="k">ส่งช้า<b>${c('ส่งช้า')}</b></div><div class="k">ไม่ส่ง<b>${c('ไม่ส่ง')}</b></div></div>${a.map(x => `<div class="set"><span><b>สัปดาห์ที่ ${x.w}</b> <span class="small muted">${hRange(x.w)}${x.n ? ' · ' + esc(x.n) : ''}</span></span>${hTag(x.r)}</div>`).join('') || '<p class="empty">ยังไม่มีการบันทึก</p>'}</section>`; }).join('') || hNone());
+  },
+  hrec() {
+    if (!B.hr) return hWait; const L = hRooms().filter(r => r.on); if (!L.length) return hTSel() + hNone(); if (!hLast()) return hTSel() + '<section class="card"><p class="empty">ภาคเรียนนี้ยังไม่เริ่ม</p></section>';
+    const w = hW(), val_ = r => S.hd[r.id] || hGet(r.id, w) || { r: '', n: '' }, ch = Object.keys(S.hd).length, c = v => L.filter(r => val_(r).r === v).length, miss = Array.from({ length: hLast() }, (_, i) => i + 1).filter(x => x !== w && !hClosed(x) && hLeft(x));
+    return hTSel() + `<section class="card">${hWNav()}</section>${hClosed(w) ? '<section class="card" style="background:var(--goldt)">สัปดาห์นี้หยุดทั้งสัปดาห์ ไม่ต้องกรอก และไม่นับร้อยละ</section>' : ''}
+    <div class="two"><div><section class="card"><div class="ch" style="flex-wrap:wrap"><p><b>ส่ง ${c('ส่ง')}</b> · ช้า ${c('ส่งช้า')} · ไม่ส่ง ${c('ไม่ส่ง')} · เหลือ ${c('')}</p>${c('') ? '<button class="btn sm" id="hall">ที่เหลือส่งครบ</button>' : ''}</div>
+    ${bySite(L, r => { const v = val_(r); return `<div class="hit"><div><b>${esc(r.n)}</b> ${esc(nm(r.p))}<small>${esc(hCo(r).slice(3))}</small></div><div class="rs">${HRS.map(x => `<button data-hr="${x}" data-hi="${r.id}" class="${v.r === x ? 'on' : ''}" aria-pressed="${v.r === x}" aria-label="${esc(hNm(r))} ${x}">${x}</button>`).join('')}</div>${v.r && v.r !== 'ส่ง' ? `<input data-hn="${r.id}" maxlength="150" placeholder="หมายเหตุ (ถ้ามี)" aria-label="หมายเหตุ ${esc(hNm(r))}" value="${esc(v.n || '')}">` : ''}</div>`; })}</section>
+    <div style="${ch ? 'position:sticky;bottom:84px;z-index:3' : ''}"><button class="btn pri" id="hsv" style="width:100%" ${ch ? '' : 'disabled'}>${ch ? `บันทึก ${ch} ห้อง` : c('') ? 'เลือกผลก่อนบันทึก' : 'บันทึกครบแล้ว'}</button></div><div id="fe" style="margin:10px 0"></div></div>
+    <section class="card"><h3>สัปดาห์ที่ยังกรอกไม่ครบ</h3>${miss.reverse().map(x => `<div class="set"><span><b>สัปดาห์ที่ ${x}</b><br><span class="small muted">${hRange(x)} · เหลือ ${hLeft(x)} ห้อง</span></span><button class="btn sm" data-hw="${x}">เปิด</button></div>`).join('') || '<p class="empty">ไม่มี</p>'}</section></div>`;
+  },
+  hsum() {
+    if (!B.hr) return hWait; const m = hMo(), G = hSums(m), all = m === 'all', done = G.W.filter(w => w <= hLast() && !hClosed(w)), left = done.reduce((a, w) => a + hLeft(w), 0);
+    return hTSel() + `<div style="margin-bottom:14px"><select id="hmm" aria-label="ช่วงที่สรุป">${opt([...hMonths().map(x => [x, mt(x)]), ['all', 'ทั้งภาคเรียนที่ ' + hT()]], m)}</select></div>
+    <section class="card"><div class="ch" style="flex-wrap:wrap"><h2>การส่งสมุดโฮมรูม</h2><button class="btn pri sm" id="hpr">พิมพ์</button></div>${left ? `<p class="small" style="background:var(--goldt);border-radius:12px;padding:8px 12px;margin-bottom:10px">ยังไม่ได้กรอก ${left} รายการ จึงยังไม่นับในร้อยละ</p>` : ''}
+    ${G.L.length ? `<div class="tw"><table class="tb"><tr><th>ห้อง</th><th>ครูที่ปรึกษา</th><th>ร้อยละ</th>${all ? '' : G.W.map(w => `<th>สัปดาห์<br>ที่ ${w}</th>`).join('')}<th>ส่ง / ช้า / ไม่ส่ง</th></tr>${G.L.map(x => `<tr><td><b>${esc(x.r.n)}</b>${x.r.s ? `<br><span class="small muted">${esc(x.r.s)}</span>` : ''}</td><td>${esc(nm(x.r.p))}</td><td><b>${pc(x.v)}</b></td>${all ? '' : G.W.map(w => `<td>${hTag((hGet(x.r.id, w) || {}).r) || (hClosed(w) ? '<span class="small muted">หยุด</span>' : '–')}</td>`).join('')}<td>${x.c1} / ${x.c2} / ${x.c3}</td></tr>`).join('')}</table></div>` : '<p class="empty">ยังไม่มีห้อง</p>'}</section>`;
+  },
+  hform() {
+    if (!B.hr) return hWait; const L = hRooms().filter(r => r.on && (adm() || (B.me.pid && (r.p === B.me.pid || r.co.includes(B.me.pid))))); if (!L.length || !hLast()) return hTSel() + hNone();
+    if (!L.some(r => r.id === S.hh)) { S.hh = L[0].id; S.hday = ''; } const r = L.find(x => x.id === S.hh), D = hDays(hMon(hW())), F = S.hf[r.id], t = today(), can = D.filter(x => x[0] <= t); if (!can.some(x => x[0] === S.hday)) S.hday = can.length ? can[can.length - 1][0] : '';
+    const got = d => F && F.list && F.list.find(x => x.d === d), prev = F && F.list ? F.list.slice().sort((a, b) => b.d.localeCompare(a.d))[0] : null, d = S.hday, o = S.fv || got(d) || { tt: String((D.find(x => x[0] === d) || [])[1] || ''), all: prev ? prev.all : '', in: prev ? prev.all : '', lv: '0', ab: '0', fl: '0' };
+    const nI = (k, n) => `<label>${n}<input id="f_${k}" inputmode="numeric" maxlength="3" value="${esc(o[k] ?? '')}" required></label>`;
+    return (B.hr.online ? '' : '<section class="card" style="background:var(--goldt)"><b>ยังไม่เปิดใช้</b> มีแต่แอดมินที่เห็นหน้านี้ รายการที่ส่งเป็นข้อมูลทดลอง ไม่นับเป็นการส่งสมุด</section>') + hTSel()
+    + `<section class="card f"><label>ห้อง<select id="hfr">${opt(L.map(x => [x.id, hNm(x) + ' · ' + nm(x.p)]), S.hh)}</select></label>${hWNav()}${D.length ? `<div class="hdy">${D.map(x => `<button data-hday="${x[0]}" class="${x[0] === d ? 'on' : got(x[0]) ? 'ok' : ''}" aria-pressed="${x[0] === d}" ${x[0] > t ? 'disabled' : ''}>${W[dow(x[0])]}<b>${+x[0].slice(8)}</b>${got(x[0]) ? 'ส่งแล้ว' : x[0] > t ? '' : 'ยังไม่ส่ง'}</button>`).join('')}</div>` : '<p class="empty">สัปดาห์นี้หยุด ไม่มีโฮมรูม</p>'}</section>`
+    + (!d ? '' : F && F.err ? `<div class="err">${esc(F.err)}</div>` : !F ? '<p class="empty"><span class="spin"></span> กำลังโหลด</p>' : `<form class="card f" id="hff"><div><h2>แบบบันทึกโฮมรูม ${esc(hNm(r))}</h2><p class="muted small">วัน${WF[dow(d)]}ที่ ${td(d)} · สัปดาห์ที่ ${hW()} · 08.30–08.45 น. หรือตามความเหมาะสม${got(d) ? ' · ส่งโดย ' + esc(got(d).by) : ''}</p></div>
+      <label>ตารางเรียนที่<select id="f_tt">${opt([1, 2, 3, 4, 5].map(k => [String(k), k + ' (วัน' + WF[k] + ')']), o.tt, 'ไม่ระบุ')}</select></label><label>บันทึกโฮมรูม<textarea id="f_x" rows="6" maxlength="2000" required>${esc(o.x || '')}</textarea></label>
+      <div class="hn">${nI('all', 'ทั้งหมด')}${nI('in', 'เข้าโฮมรูม')}${nI('lv', 'ลาเรียน')}${nI('ab', 'ขาดเรียน')}${nI('fl', 'ระหว่างติดตาม')}</div>
+      <label>นักเรียนที่ลาเรียน ได้แก่<textarea id="f_lvn" rows="2" maxlength="600">${esc(o.lvn || '')}</textarea></label><label>นักเรียนที่ขาดเรียน ได้แก่<textarea id="f_abn" rows="2" maxlength="600">${esc(o.abn || '')}</textarea></label><div id="fe"></div><button class="btn pri" id="sv" style="width:100%">${got(d) ? 'บันทึกการแก้ไข' : 'ส่งบันทึก'}</button></form>`);
+  },
+  hset() {
+    if (!B.hr) return hWait; if (S.him) return himView(); const L = hRooms(), t = hT(), y = +B.ay + 543, rc = B.hr.recs[t] || [], rn = B.people.filter(p => rc.includes(p.id));
+    return hTSel() + `<section class="card"><div class="ch"><h2>ผู้กรอก ภาคเรียนที่ ${t}/${y}</h2>${B.me.boss ? '<button class="btn sm" id="hrb">เปลี่ยน</button>' : ''}</div><p>${rn.map(p => esc(p.n + ' ' + p.s)).join(', ') || 'ยังไม่ได้เลือก ตอนนี้กรอกได้เฉพาะแอดมินและผู้บริหาร'}</p></section>
+    <section class="card"><div class="ch"><h2>ห้องที่เช็ค ${L.filter(r => r.on).length} จาก ${L.length} ห้อง</h2><button class="btn sm" data-hed="">เพิ่มห้อง</button></div>${L.length ? '<p class="small muted">ติ๊กออกได้ถ้าไม่ต้องเช็คห้องนั้น ผลที่กรอกไว้แล้วไม่หาย</p>' : ''}${bySite(L, r => `<div class="hrm"><label><input type="checkbox" data-htk="${r.id}" ${r.on ? 'checked' : ''}><span><b>${esc(r.n)}</b> ${esc(nm(r.p))}<small>${esc(hCo(r).slice(3))}</small></span></label><button class="btn sm" data-hed="${r.id}">แก้ไข</button></div>`) || '<p class="empty">ยังไม่มีห้อง นำเข้าจากคำสั่งได้เลย</p>'}</section>
+    <section class="card"><h2>นำเข้าคำสั่งครูที่ปรึกษา</h2><p class="muted" style="margin:6px 0 12px">เลือกไฟล์ PDF คำสั่งแต่งตั้งครูที่ปรึกษาประจำชั้น ระบบอ่านชื่อและห้องให้ตรวจก่อนบันทึก</p><label class="fl">ไฟล์คำสั่ง (PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="hof" accept="application/pdf,image/jpeg,image/png"></label><div id="fe" style="margin-top:12px"></div></section>`
+    + (adm() ? `<form class="card f" id="hcf"><h2>ตั้งค่าโฮมรูม ปีการศึกษา ${y}</h2>${['1', '2'].map(k => `<div class="g2"><label>ภาคเรียนที่ ${k} เริ่มวันจันทร์ที่${date('hc' + k, B.hr.terms[k].a)}</label><label>จำนวนสัปดาห์<input id="hn${k}" inputmode="numeric" value="${B.hr.terms[k].n}" required></label></div>`).join('')}<label class="ck"><input type="checkbox" id="hon" ${B.hr.online ? 'checked' : ''}>เปิดแบบบันทึกโฮมรูมออนไลน์ให้ครูที่ปรึกษาใช้จริง</label><p class="small muted">เมื่อเปิด ครูที่ส่งครบทุกวันที่มีโฮมรูมในสัปดาห์ ระบบจะลงว่า "ส่ง" ให้เอง ผู้กรอกแก้ได้</p><div id="fe2"></div><div><button class="btn pri" id="hcs">บันทึก</button></div></form>` : '');
+  }
+});
+function himView() {
+  const X = S.him, bad = X.rows.filter(r => r.f.length).length;
+  return `<form class="card f" id="him"><h2>ตรวจก่อนบันทึก</h2><p>อ่านได้ <b>${X.rows.length} ห้อง</b> ติ๊กออกห้องที่ไม่ต้องเช็ค</p>${bad ? `<div class="err" style="background:var(--goldt)">มี ${bad} แถวที่ควรตรวจกับต้นฉบับ</div>` : ''}${X.warn.map(w => `<div class="err">${esc(w)}</div>`).join('')}
+    <div class="g3"><label>เลขที่คำสั่ง (ดูจากต้นฉบับ)<input id="ino" value="${esc(X.no)}" placeholder="เช่น 19/2569" required></label><label>ปีการศึกษา<input id="iyr" inputmode="numeric" value="${esc(X.year)}" required></label><label>เริ่มใช้<select id="ite">${opt([['1', 'ทั้งปี (ภาค 1 และ 2)'], ['2', 'ตั้งแต่ภาคเรียนที่ 2']], X.term)}</select></label></div>
+    <div>${X.rows.map((r, i) => `<div class="him"><input type="checkbox" data-ho="${i}" ${r.on ? 'checked' : ''} aria-label="เช็คห้อง ${esc(r.n)}"><input data-hx="${i}" value="${esc(r.n)}" placeholder="ชั้น/ห้อง" aria-label="ชั้น/ห้อง แถวที่ ${i + 1}"><select data-hs="${i}" aria-label="สถานที่ แถวที่ ${i + 1}">${opt([...new Set([...SITES, r.s])].map(x => [x, x ? 'วัด' + x : 'โรงเรียนหลัก']), r.s)}</select><select data-hp="${i}" aria-label="ครูที่ปรึกษา แถวที่ ${i + 1}">${r.nn ? `<option value="+" ${r.p ? '' : 'selected'}>เพิ่มคนใหม่: ${esc(r.nn + ' ' + (r.ns || ''))}</option>` : ''}${pOpt(r.p, r.nn ? '' : 'เลือกชื่อ')}</select>${r.co.length || r.f.length ? `<span class="fl2">${esc([r.co.length ? 'ที่ปรึกษาร่วม: ' + r.co.map(c => c.p ? nm(c.p) : c.nn + ' ' + c.ns + ' (คนใหม่)').join(', ') : '', ...r.f].filter(x => x).join(' · '))}</span>` : ''}</div>`).join('')}</div>
+    <p class="small muted">ห้องเดิมที่ไม่อยู่ในคำสั่งนี้จะถูกติ๊กออก แต่ผลที่กรอกไว้ยังอยู่</p><div id="fe"></div><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" id="hicx">ยกเลิก</button><button class="btn pri" id="sv">บันทึกห้อง</button></div></form>`;
+}
+const keepHim = () => { const X = S.him; if (X && $('#him')) { X.no = val('ino'); X.year = val('iyr'); X.term = val('ite'); } };
+const hPut = L => { L.forEach(x => { B.hr.rows = B.hr.rows.filter(r => !(r.h === x.h && r.w === x.w)); if (x.r) B.hr.rows.push(x); }); save(); }, hRoomPut = x => { const i = B.hr.rooms.findIndex(r => r.id === x.id); if (i >= 0) B.hr.rooms[i] = x; else B.hr.rooms.push(x); save(); };
+async function getForms(h) { if (h in S.hf) return; S.hf[h] = null; let r; try { r = await api('hrForms', { h }); } catch (e) { r = { err: e.message }; } S.hf[h] = r; if (S.pg === 'hform' && S.hh === h && !S.fv) draw(); }
+const hLeave = () => { if (!unsaved()) return true; if (!confirm('ยังไม่ได้บันทึกข้อมูลในหน้านี้ เปลี่ยนหรือไม่')) return false; toss(); return true; };
+function hRoomDlg(id) {
+  const r = B.hr.rooms.find(x => x.id === id) || { id: '', n: '', s: '', p: '', co: [] };
+  dlg.innerHTML = head(r.id ? 'แก้ไขห้อง' : 'เพิ่มห้อง', `<p class="muted">ภาคเรียนที่ ${hT()}/${+B.ay + 543}</p>`) + `<form class="db f" id="hrf"><div class="g2"><label>ชั้น/ห้อง<input id="hq" value="${esc(r.n)}" placeholder="เช่น ม.1/1" required></label><label>สถานที่<select id="hqs">${opt([...new Set([...SITES, r.s])].map(x => [x, x ? 'วัด' + x : 'โรงเรียนหลัก']), r.s)}</select></label></div><label>ครูที่ปรึกษา<select id="hqp">${pOpt(r.p, 'เลือกชื่อ')}</select></label><label>ที่ปรึกษาร่วม 1<select id="hq1">${pOpt(r.co[0] || '', 'ไม่มี')}</select></label><label>ที่ปรึกษาร่วม 2<select id="hq2">${pOpt(r.co[1] || '', 'ไม่มี')}</select></label><div id="fe"></div></form><div class="df"><button class="btn pri" id="sv" form="hrf">บันทึก</button></div>`; show();
+  $('#hrf').onsubmit = e => { e.preventDefault(); run(async () => { const x = await api('hrRoom', { id: r.id, y: B.ay, t: hT(), n: val('hq'), s: val('hqs'), p: val('hqp'), co: [val('hq1'), val('hq2')] }); hRoomPut(x.room); dlg.close(); draw(); toast('บันทึกแล้ว'); }); };
+}
+function hRecDlg() {
+  const t = hT(), rc = B.hr.recs[t] || []; dlg.innerHTML = head('ผู้กรอกโฮมรูม', `<p class="muted">ภาคเรียนที่ ${t}/${+B.ay + 543}</p>`) + `<form class="db f" id="hrc"><p>เลือกได้มากกว่า 1 รูป/คน</p><div class="pp">${B.people.filter(p => p.on).map(p => `<label><input type="checkbox" value="${p.id}" ${rc.includes(p.id) ? 'checked' : ''}>${esc(p.n + ' ' + p.s)}</label>`).join('')}</div><p class="small muted">ภาคเรียนถัดไปใช้ชื่อเดิมจนกว่าจะเปลี่ยน</p><div id="fe"></div></form><div class="df"><button class="btn pri" id="sv" form="hrc">บันทึก</button></div>`; show();
+  $('#hrc').onsubmit = e => { e.preventDefault(); run(async () => { await api('hrRec', { y: B.ay, t, pids: [...dlg.querySelectorAll('.pp :checked')].map(x => x.value) }); dlg.close(); toast('บันทึกแล้ว'); await load(); }); };
+}
+function hPrint() {
+  const m = hMo(), G = hSums(m), all = m === 'all', rc = B.people.filter(p => (B.hr.recs[hT()] || []).includes(p.id)), ck = (x, w, v) => { const q = hGet(x.r.id, w); return q && q.r === v ? '/' : ''; };
+  const hd = all ? '<tr><th>ที่</th><th>ชื่อ – สกุล/ฉายา</th><th>ครูที่ปรึกษาชั้น</th><th>ส่ง</th><th>ส่งช้า</th><th>ไม่ส่ง</th><th>คิดเป็นร้อยละ</th></tr>' : `<tr><th rowspan="2">ที่</th><th rowspan="2">ชื่อ – สกุล/ฉายา</th><th rowspan="2">ครูที่<br>ปรึกษาชั้น</th>${G.W.map(w => `<th colspan="3">สัปดาห์ที่ ${w}</th>`).join('')}<th rowspan="2">คิดเป็น<br>ร้อยละ</th></tr><tr>${G.W.map(() => '<th>ส่ง</th><th>ส่งช้า</th><th>ไม่ส่ง</th>').join('')}</tr>`;
+  $('#paper').innerHTML = `<style>@media print{@page{size:A4 landscape;margin:10mm 12mm}}</style><h1>แบบบันทึกการส่งสมุดโฮมรูม</h1><p>${all ? `ภาคเรียนที่ ${hT()} ปีการศึกษา ${+B.ay + 543}` : `ประจำเดือน ${MF[+m.slice(5) - 1]} พ.ศ. ${+m.slice(0, 4) + 543}`}</p><table><thead>${hd}</thead>${G.L.map((x, i) => `<tr><td class="c">${i + 1}</td><td>${esc(nm(x.r.p))}</td><td class="c">${esc(hNm(x.r))}</td>${all ? `<td class="c">${x.c1}</td><td class="c">${x.c2}</td><td class="c">${x.c3}</td>` : G.W.map(w => HRS.map(v => `<td class="c">${ck(x, w, v)}</td>`).join('')).join('')}<td class="c">${pc(x.v)}</td></tr>`).join('')}</table><div class="sg"><div>ลงชื่อ ......................................................<br>(${esc(rc.length === 1 ? rc[0].n + ' ' + rc[0].s : '......................................')})<br>ผู้บันทึก</div></div>`;
+  window.print();
+}
+function hClick(t, k) {
+  if (k.ht) { if (k.ht !== S.ht && hLeave()) { S.ht = k.ht; S.hw = 0; S.hm = ''; S.hh = ''; S.hday = ''; draw(); } }
+  else if (k.hw) { if (hLeave()) { S.hw = +k.hw; S.hday = ''; draw(); } }
+  else if (k.hr) { const w = hW(), g = hGet(k.hi, w) || { r: '', n: '' }, o = S.hd[k.hi] || g, v = o.r === k.hr ? '' : k.hr; if (v === g.r && (o.n || '') === (g.n || '')) delete S.hd[k.hi]; else S.hd[k.hi] = { r: v, n: v && v !== 'ส่ง' ? o.n || '' : '' }; draw(); }
+  else if (t.id === 'hall') { const w = hW(); hRooms().forEach(r => { if (r.on && !(S.hd[r.id] || hGet(r.id, w) || {}).r) S.hd[r.id] = { r: 'ส่ง', n: '' }; }); draw(); }
+  else if (t.id === 'hsv') { const items = Object.keys(S.hd).map(h => ({ h, ...S.hd[h] })); run(async () => { const x = await api('hrSave', { w: hW(), items }); S.hd = {}; hPut(x.rows); draw(); toast('บันทึกแล้ว ' + items.length + ' ห้อง'); }, t); }
+  else if (t.id === 'hpr') hPrint();
+  else if (k.hday) { if (hLeave()) { S.hday = k.hday; draw(); } }
+  else if ('hed' in k) hRoomDlg(k.hed);
+  else if (t.id === 'hrb') hRecDlg();
+  else if (t.id === 'hicx') { const f = S.him.file; S.him = null; draw(); if (f) api('drop', { file: f }).catch(e => toast(e.message)); }
+  else return false;
+  return true;
+}
+function hSubmit(e) {
+  const id = e.target.id; if (!['hff', 'him', 'hcf'].includes(id)) return false; e.preventDefault();
+  if (id === 'hff') run(async () => { const h = S.hh, v = keepF(), x = await api('hrForm', { h, d: S.hday, ...v }); S.fv = null; const F = S.hf[h]; F.list = F.list.filter(q => q.d !== x.form.d).concat(x.form); if (x.row) hPut([x.row]); draw(); scrollTo(0, 0); toast(x.row ? 'ส่งแล้ว ครบทั้งสัปดาห์' : 'ส่งแล้ว'); });
+  if (id === 'him') { keepHim(); run(async () => { const X = S.him, x = await api('hrImport', { file: X.file, no: X.no, year: X.year, term: X.term, rows: X.rows.map(r => ({ n: r.n, s: r.s, p: r.p, nn: r.p ? '' : r.nn, ns: r.p ? '' : r.ns, co: r.co, on: r.on })) }); S.him = null; S.ay = String(+X.year - 543); S.ht = ''; await load(); draw(); toast(`บันทึกแล้ว ${x.rooms} ห้อง เช็ค ${x.on} ห้อง` + (x.people ? ` · เพิ่มคนใหม่ ${x.people} คน` : '')); }); }
+  if (id === 'hcf') run(async () => { try { await api('hrConf', { y: B.ay, online: $('#hon').checked, terms: { 1: { a: val('hc1'), n: val('hn1') }, 2: { a: val('hc2'), n: val('hn2') } } }); } catch (x) { $('#fe2').innerHTML = `<div class="err">${esc(x.message)}</div>`; return; } toast('บันทึกแล้ว'); await load(); }, $('#hcs'));
+  return true;
+}
+const keepF = () => { const o = {}; ['tt', 'x', 'all', 'in', 'lv', 'ab', 'fl', 'lvn', 'abn'].forEach(k => { o[k] = val('f_' + k); }); return o; };
+function hInput(t, k) {
+  if (k.hn) { const g = S.hd[k.hn] || { ...hGet(k.hn, hW()) }; S.hd[k.hn] = { r: g.r, n: t.value }; const b = $('#hsv'); b.disabled = false; b.parentNode.style.cssText = 'position:sticky;bottom:84px;z-index:3'; b.textContent = `บันทึก ${Object.keys(S.hd).length} ห้อง`; }
+  else if (/^f_/.test(t.id)) { if (['f_all', 'f_lv', 'f_ab'].includes(t.id)) { const n = +val('f_all') - +val('f_lv') - +val('f_ab'); if (val('f_all') && n >= 0) $('#f_in').value = n; } S.fv = keepF(); }      // เข้าโฮมรูม = ทั้งหมด − ลา − ขาด แก้เองได้
+  else if (k.hx) S.him.rows[+k.hx].n = t.value.trim(); else if (k.hs) S.him.rows[+k.hs].s = t.value; else if (k.hp) S.him.rows[+k.hp].p = t.value === '+' ? '' : t.value; else if (k.ho) S.him.rows[+k.ho].on = t.checked;
+  else if (/^hc[12]$/.test(t.id) && t.value) t.nextElementSibling.firstElementChild.textContent = wd(t.value);
+  else return false;
+  return true;
+}
+function hChange(t) {
+  const k = t.dataset;
+  if (k.htk) { const on_ = t.checked; t.disabled = true; api('hrTick', { id: k.htk, on: on_ }).then(x => { hRoomPut(x.room); draw(); }, e => { t.checked = !on_; t.disabled = false; toast(e.message); }); }
+  else if (t.id === 'hmm') { S.hm = t.value; draw(); }
+  else if (t.id === 'hfr') { if (hLeave()) { S.hh = t.value; S.hday = ''; } draw(); }
+  else return false;
+  return true;
+}
 const RS = ['ปฏิบัติ', 'สาย', 'ไม่ปฏิบัติ', 'ราชการ', 'ลา'];
 function sums(m) {
   const R = B.rows.filter(r => r.e.startsWith(m)), L = B.people.map(p => { const a = R.filter(r => r.p === p.id), c = (t, v) => a.filter(r => r.t === t && v.includes(r.r)).length, o = v => a.filter(r => r.r === v).length, y = ['ปฏิบัติ', 'สาย'], z = ['ไม่ปฏิบัติ'];
@@ -302,27 +441,29 @@ function pDlg(id) {
   dlg.innerHTML = head(p.id ? 'แก้ไขรายชื่อ' : 'เพิ่มคน') + `<form class="db f" id="pf"><div class="g2"><label>คำนำหน้าและชื่อ<input id="pn" value="${esc(p.n)}" required></label><label>สกุล/ฉายา<input id="ps" value="${esc(p.s)}"></label></div><div class="g2"><label>วันเวรประจำวัน<select id="pd">${opt([1, 2, 3, 4, 5].map(k => [String(k), 'วัน' + WF[k]]), String(p.dow || ''), 'ไม่มี')}</select></label><label>หน้าที่ในระบบเวร<select id="pj">${opt([['ผู้บันทึก', 'ผู้บันทึก'], ['ผู้ตรวจ', 'ผู้ตรวจ']], p.job, 'ไม่มี')}</select></label></div><label>รหัสในระบบลงเวลา (ใส่เมื่อชื่อสองระบบไม่ตรงกัน)<input id="pc" value="${esc(p.nfc)}"></label><label class="ck"><input type="checkbox" id="po" ${p.on ? 'checked' : ''}>ใช้งาน</label><p class="small muted">เปลี่ยนวันเวรมีผลกับตารางที่สร้างครั้งต่อไป ตารางที่มีแล้วให้แก้ในหน้าตารางเวร</p><div id="fe"></div></form><div class="df"><button class="btn pri" id="sv" form="pf">บันทึก</button></div>`; show();
   $('#pf').onsubmit = e => { e.preventDefault(); run(async () => { await api('setPerson', { id: p.id, n: val('pn'), s: val('ps'), dow: val('pd'), job: val('pj'), nfc: val('pc'), on: $('#po').checked }); dlg.close(); toast('บันทึกแล้ว'); await load(); }); };
 }
-function meBox() { const R_ = { admin: 'แอดมิน', exec: 'ผู้บริหาร (บันทึกแทนได้)', rec: 'ผู้บันทึกเวร', teacher: 'ครู' }; dlg.innerHTML = head(esc(B.me.name)) + `<div class="db f"><p>${R_[B.me.role]}</p><div><a class="btn" href="${NFC}">ไประบบลงเวลา</a></div></div>`; show(); }
+function meBox() { const R_ = { admin: 'แอดมิน', exec: 'ผู้บริหาร (บันทึกแทนได้)', rec: 'ผู้บันทึกเวร', teacher: 'ครู' }; dlg.innerHTML = head(esc(B.me.name)) + `<div class="db f"><p>${R_[B.me.role]}${B.me.hr && !B.me.boss ? ' · ผู้กรอกโฮมรูม' : ''}</p><div><a class="btn" href="${NFC}">ไประบบลงเวลา</a></div></div>`; show(); }
 
 /* ---------- วาดหน้า ---------- */
-function go(p) { if (S.pg === 'rec' && p !== 'rec' && Object.keys(S.dr).length) { if (!confirm('ยังไม่ได้บันทึกผลที่เลือกไว้ ออกจากหน้านี้หรือไม่')) return; S.dr = {}; } S.pg = p; S.all = false; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
+function go(p) { if (p !== S.pg && unsaved()) { if (!confirm('ยังไม่ได้บันทึกข้อมูลในหน้านี้ ออกจากหน้านี้หรือไม่')) return; toss(); } S.pg = p; S.all = false; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
 function goRec(d) { if (S.d !== d && Object.keys(S.dr).length) { if (!confirm('ยังไม่ได้บันทึกผลที่เลือกไว้ เปลี่ยนวันหรือไม่')) return draw(); S.dr = {}; } S.d = d; S.pg = 'rec'; history.replaceState(null, '', '#rec'); draw(); }
 async function getNfc(d) { if (d in S.nfc || !on(d).length) return; S.nfc[d] = null; let r; try { r = await api('nfc', { d }); } catch (e) { r = { err: e.message }; } S.nfc[d] = r; if (S.pg === 'rec' && S.d === d && !(document.activeElement && document.activeElement.dataset.n)) draw(); }
 function draw() {
   document.body.style.zoom = [1, 1.12, 1.25][S.fs];
-  const app = $('#app'), nav = $('#tabs'), b = $('#bnav'), me = $('#me'); me.hidden = !B; $('#test').hidden = !B || B.hol; $('#test').textContent = 'โหลดวันหยุดและวันพระจากระบบลงเวลาไม่ได้ ตารางอาจยังไม่เลื่อนตามวันพระ ลองรีเฟรชอีกครั้ง';
+  const sys = $('#sys'), app = $('#app'), nav = $('#tabs'), b = $('#bnav'), me = $('#me'); me.hidden = !B; $('#test').hidden = !B || B.hol; $('#test').textContent = 'โหลดวันหยุดและวันพระจากระบบลงเวลาไม่ได้ ตารางอาจยังไม่เลื่อนตามวันพระ ลองรีเฟรชอีกครั้ง';
   if (!B) {
-    nav.innerHTML = b.innerHTML = '';
+    nav.innerHTML = b.innerHTML = sys.innerHTML = '';
     app.innerHTML = NEEDLOGIN ? `<section class="card" style="max-width:460px;margin:24px auto;text-align:center"><h2>เข้าสู่ระบบก่อนใช้งาน</h2><p class="muted" style="margin:8px 0 16px">ใช้บัญชีเดียวกับระบบลงเวลา ถ้ายังไม่เคยเข้าระบบลงเวลา ให้ยืนยันตัวตนที่นั่นครั้งแรกครั้งเดียว</p><button class="btn line" id="li" style="width:100%">เข้าสู่ระบบด้วย LINE</button></section>` : FAIL ? `<section class="card" style="max-width:460px;margin:24px auto"><div class="err">${esc(FAIL)}</div><button class="btn pri" id="rf" style="margin-top:12px">ลองใหม่</button></section>` : '<p class="empty"><span class="spin"></span> กำลังโหลด</p>';
     return;
   }
-  if (!pages().some(p => p[0] === S.pg)) S.pg = 'home';
+  if (!pages().some(p => p[0] === S.pg)) S.pg = sysOf(S.pg) === 'h' ? pages()[0][0] : 'home';
+  sys.innerHTML = [['d', 'วาระเวร<wbr><span style="white-space:nowrap">ประจำวัน</span>', 'home'], ['h', 'เช็คโฮมรูม', hr() ? 'hrec' : 'hroom'], ['s', 'สถิติกิจสงฆ์<small>เร็ว ๆ นี้</small>', 'sangha']].map(x => `<button data-go="${x[2]}" class="${sysOf(S.pg) === x[0] ? 'on' : ''}" aria-pressed="${sysOf(S.pg) === x[0]}">${x[1]}</button>`).join('');
   me.textContent = B.me.name + ' · ' + { admin: 'แอดมิน', exec: 'ผู้บริหาร', rec: 'ผู้บันทึก', teacher: 'ครู' }[B.me.role];
-  const bt = i => pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${i ? ic(p[0]) + `<span>${p[1]}</span>` : p[1]}</button>`).join('');
-  nav.innerHTML = bt(0); b.style.gridTemplateColumns = `repeat(${pages().length},minmax(0,1fr))`; b.innerHTML = bt(1);
+  const bt = i => pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${i && IC[p[0]] ? ic(p[0]) + `<span>${p[1]}</span>` : p[1]}</button>`).join('');
+  nav.innerHTML = pages().length > 1 ? bt(0) : ''; b.style.gridTemplateColumns = `repeat(${pages().length},minmax(0,1fr))`; b.innerHTML = pages().length > 1 ? bt(1) : '';
   const ys = B.years.length > 1 ? ` · ปีการศึกษา <select id="ay" style="width:auto;min-height:34px;padding:2px 8px;font-size:14px">${opt(B.years.map(y => [y, String(+y + 543)]), B.ay)}</select>` : '';
   app.innerHTML = V[S.pg]() + `<p class="small muted" style="text-align:center">พัฒนาโดย พระมหากุลธร เพชรสมัย · เว็บ ${VER}${ys}<br><button class="link" id="rf">รีเฟรช</button></p>`;
   if (S.pg === 'rec') getNfc(S.d);
+  if (S.pg === 'hform' && B.hr && S.hh) getForms(S.hh);
   if (S.pg === 'adm' && S.at === 'log' && !LOG) api('log').then(r => { LOG = r.list; if (S.pg === 'adm') draw(); }, e => toast(e.message));
 }
 
@@ -330,6 +471,7 @@ function draw() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return; const k = t.dataset;
   if (k.go) go(k.go);
+  else if (hClick(t, k)) return;
   else if (k.rec) goRec(k.rec);
   else if (k.m) { S.m = k.m; draw(); }
   else if (k.w) { S.w = k.w; S.wd = ''; draw(); }
@@ -347,35 +489,37 @@ document.addEventListener('click', e => {
   else if ('x' in k) { if (!BUSY) dlg.close(); }
   else if (t.id === 'more') { S.all = true; draw(); }
   else if (t.id === 'me') meBox();
-  else if (t.id === 'fs') { S.fs = (S.fs + 1) % 3; LS.set('dt_fs', S.fs ? String(S.fs) : ''); keepImp(); draw(); }
+  else if (t.id === 'fs') { S.fs = (S.fs + 1) % 3; LS.set('dt_fs', S.fs ? String(S.fs) : ''); keepImp(); keepHim(); draw(); }
   else if (t.id === 'li') location.href = NFC + '?next=duty&p=' + S.pg;
-  else if (t.id === 'rf') { S.nfc = {}; LOG = null; load(); }
+  else if (t.id === 'rf') { S.nfc = {}; S.hf = {}; LOG = null; load(); }
 });
-const keepImp = () => { const X = S.imp; if (X && $('#ino')) { X.no = val('ino'); X.term = val('ite'); X.year = val('iyr'); X.daily = $('#idl').checked; } };
+const keepImp = () => { const X = S.imp; if (X && $('#imf')) { X.no = val('ino'); X.term = val('ite'); X.year = val('iyr'); X.daily = $('#idl').checked; } };
 document.addEventListener('submit', e => {
+  if (hSubmit(e)) return;
   if (e.target.id === 'cff') { e.preventDefault(); run(async () => { await api('setConf', { late: val('cl'), cut: val('cc'), sr: val('cr'), sc: val('ck') }); toast('บันทึกแล้ว'); await load(); }); }
   if (e.target.id === 'imf') { e.preventDefault(); keepImp(); run(async () => { const X = S.imp, x = await api('import', { file: X.file, no: X.no, term: X.term, year: X.year, daily: X.daily, rows: X.rows.map(r => ({ d: r.d, p: r.p, nn: r.p ? '' : r.nn, ns: r.p ? '' : r.ns })) });
     S.imp = null; await load(); S.w = mon1(x.a); S.wd = x.a; go('cal'); toast(`บันทึกแล้ว ให้ข้อคิด ${x.talk} วัน` + (x.daily ? ` · ประจำวัน ${x.daily} รายการ` : '') + (x.people ? ` · เพิ่มคนใหม่ ${x.people} คน` : '') + (x.kept ? ` · คงผลเดิม ${x.kept} วัน` : '')); }); }
 });
 document.addEventListener('input', e => {
-  const t = e.target, k = t.dataset;
+  const t = e.target, k = t.dataset; if (hInput(t, k)) return;
   if (k.n) { const r = byId(k.n), o = S.dr[r.i] || { r: r.r, n: r.n }; o.n = t.value; S.dr[r.i] = o; const b = $('#svr'); b.disabled = false; b.parentNode.style.cssText = 'position:sticky;bottom:84px;z-index:3'; b.textContent = `บันทึก ${Object.keys(S.dr).length} รายการ`; }
   if (t.id === 'rd' && t.value) goRec(t.value);
   if (t.id === 'mm') { S.m = t.value; draw(); }
   if (t.id === 'wm') { const f = t.value + '-01', a = B.rows.filter(x => (x.e || x.d) >= f).map(x => x.e || x.d).sort()[0] || f; S.w = mon1(a); S.wd = a; draw(); }
-  if (t.id === 'ay') { S.ay = t.value; S.m = S.w = S.wd = ''; load(); }
+  if (t.id === 'ay') { S.ay = t.value; S.m = S.w = S.wd = S.ht = S.hm = S.hh = S.hday = ''; S.hw = 0; load(); }
   if (k.ip) { const r = S.imp.rows[+k.ip]; r.p = t.value === '+' ? '' : t.value; }
 });
 document.addEventListener('change', e => {
-  if (e.target.id !== 'of' || !e.target.files[0]) return; const f = e.target.files[0], fe = $('#fe');
+  if (hChange(e.target)) return;
+  if (!['of', 'hof'].includes(e.target.id) || !e.target.files[0]) return; const H = e.target.id === 'hof', f = e.target.files[0], fe = $('#fe');
   if (f.size > 15 * 1048576) { fe.innerHTML = '<div class="err">ไฟล์ใหญ่เกิน 15 MB</div>'; return; }
   e.target.disabled = true; fe.innerHTML = '<div class="tip"><b><span class="spin"></span> กำลังอ่านไฟล์</b><span class="small">ใช้เวลาราวครึ่งนาที อย่าเพิ่งปิดหน้านี้</span></div>';
   const x = new FileReader(); x.onerror = () => { fe.innerHTML = '<div class="err">อ่านไฟล์ไม่ได้</div>'; };
-  x.onload = async () => { try { const r = await api('ocr', { file: { name: f.name, type: f.type, data: x.result.split(',')[1] } }); S.imp = { file: r.file, rows: r.rows, warn: r.warn, no: '', term: r.meta.term, year: r.meta.year, daily: true, all: false }; draw(); scrollTo(0, 0); } catch (err) { const q = $('#fe'); if (q) q.innerHTML = `<div class="err">${esc(err.message)}</div>`; const i = $('#of'); if (i) { i.disabled = false; i.value = ''; } } };
+  x.onload = async () => { try { const r = await api(H ? 'hrOcr' : 'ocr', { file: { name: f.name, type: f.type, data: x.result.split(',')[1] } }); if (H) S.him = { file: r.file, rows: r.rows.map(x => ({ ...x, on: true })), warn: r.warn, no: '', year: r.meta.year, term: r.meta.term || '1' }; else S.imp = { file: r.file, rows: r.rows, warn: r.warn, no: '', term: r.meta.term, year: r.meta.year, daily: true, all: false }; draw(); scrollTo(0, 0); } catch (err) { const q = $('#fe'); if (q) q.innerHTML = `<div class="err">${esc(err.message)}</div>`; const i = $(H ? '#hof' : '#of'); if (i) { i.disabled = false; i.value = ''; } } };
   x.readAsDataURL(f);
 });
 dlg.addEventListener('cancel', e => { if (BUSY) e.preventDefault(); });
-addEventListener('beforeunload', e => { if (Object.keys(S.dr).length) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (unsaved()) e.preventDefault(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && B && B.today !== today() && !dirty()) load(); });
 S.pg = (/^#([a-z]{1,8})$/.exec(location.hash) || [])[1] || 'home';
 load();
