@@ -1,12 +1,12 @@
 /* ระบบฝ่ายกิจการนักเรียน โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่ — เซิร์ฟเวอร์ (Google Apps Script)
- * Main.gs = ส่วนกลาง: ล็อกอิน สิทธิ์ รายชื่อครู วันหยุด อ่านไฟล์คำสั่ง และการรับรองแทนลายเซ็น · Duty.gs = วาระเวรประจำวัน · Homeroom.gs = เช็คโฮมรูม
+ * Main.gs = ส่วนกลาง: ล็อกอิน สิทธิ์ รายชื่อครู วันหยุด อ่านไฟล์คำสั่ง และการรับรองแทนลายเซ็น · Duty.gs = วาระเวรประจำวัน · Homeroom.gs = เช็คโฮมรูม · Sangha.gs = บันทึกกิจสงฆ์
  * ทุกไฟล์อยู่ในโปรเจกต์ Apps Script เดียวกัน · หน้าเว็บ: GitHub Pages (docs/) · ทุกคำขอตรวจสิทธิ์ที่นี่
  *
  * ติดตั้ง: 1) วางทุกไฟล์ในโปรเจกต์เดียวกัน  2) Services (+) → Drive API → Add  3) เลือกฟังก์ชัน setup → Run → อนุญาตสิทธิ์
  *         4) Deploy → Web app · Execute as: Me · Who has access: Anyone → เอาลิงก์ /exec ใส่ใน docs/js/core.js
  *
  * เพิ่มระบบย่อย: ไฟล์ใหม่ต้องมี xxActions_() คืนรายการคำสั่ง และหัวตารางของชีต แล้วเพิ่มใน mods_() */
-const MAIN_VER = '2570-01-01b', TZ = 'Asia/Bangkok';
+const MAIN_VER = '2570-01-01c', TZ = 'Asia/Bangkok';
 const SHEET_ID = '1etc_F3VG85EzOpzsI3yMlDDN5p71jqCm3_FZviwLtWg';
 const FOLDER_ID = '18EEM2rsl-Iggxu9M2p7qazlPLnX29Q67';                      // โฟลเดอร์เก็บไฟล์คำสั่งที่นำเข้า
 const NFC_API = 'https://script.google.com/macros/s/AKfycbwCg4F2MIu7Ge8zfzWSkV4qe7f4RK8WrN6d89D5ZH4WZ4TePln5mbQ9XbBFiCxkZ2tF/exec';
@@ -26,6 +26,7 @@ function mods_() {
   const o = [{ n: 'Main', v: MAIN_VER, head: HEAD_MAIN, act: mainActions_() }];
   if (typeof DUTY_VER !== 'undefined') o.push({ n: 'Duty', v: DUTY_VER, head: HEAD_DUTY, act: dutyActions_() });
   if (typeof HOME_VER !== 'undefined') o.push({ n: 'Homeroom', v: HOME_VER, head: HEAD_HOME, act: hrActions_() });
+  if (typeof SANG_VER !== 'undefined') o.push({ n: 'Sangha', v: SANG_VER, head: HEAD_SANG, act: sgActions_() });
   return o;
 }
 function head_(n) { for (const m of mods_()) if (m.head[n]) return m.head[n]; throw new Error('ไม่รู้จักแท็บ ' + n); }
@@ -48,7 +49,7 @@ function setup() {
 let SS_ = null;
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'ver') return ContentService.createTextOutput(mods_().map(m => m.n + ' ' + m.v).join(' · '));
-  return HtmlService.createHtmlOutput('<p style="font:18px sans-serif">ระบบฝ่ายกิจการนักเรียนอยู่ที่ <a target="_top" href="' + WEB + '">' + WEB + '</a></p>');
+  return HtmlService.createHtmlOutput('<p style="font:18px sans-serif">งานกิจการนักเรียนอยู่ที่ <a target="_top" href="' + WEB + '">' + WEB + '</a></p>');
 }
 function doPost(e) {
   SS_ = null;
@@ -61,6 +62,7 @@ function doPost(e) {
     if (a.role === 'officer' && !me.officer) throw new Error('เฉพาะผู้บันทึกเวร ผู้บริหาร และแอดมิน');
     if (a.role === 'file' && !me.officer && !me.hr) throw new Error('ไม่มีสิทธิ์จัดการไฟล์คำสั่ง');
     if (a.role === 'hr' && !me.hr) throw new Error('เฉพาะผู้กรอกโฮมรูม ผู้บริหาร และแอดมิน');
+    if (a.role === 'sg' && !me.sg) throw new Error('เฉพาะผู้กรอกกิจสงฆ์ ผู้บริหาร และแอดมิน');
     if (a.role === 'boss' && !me.boss) throw new Error('เฉพาะผู้บริหารและแอดมิน');
     if (a.role === 'admin' && !me.admin) throw new Error('เฉพาะแอดมิน');
     return json_(Object.assign({ ok: true }, a.fn(p, me)));
@@ -133,7 +135,7 @@ function who_(p) {
   }
   const t = match_(people_().filter(x => x.on), u.key, u.name), admin = u.role === 'admin', exec = u.role === 'exec', rec = !!t && /ผู้บันทึก/.test(t.job);
   const kv = kv_(), boss = admin || exec, hr = boss || (!!t && typeof hrRecs_ === 'function' && hrRecs_(kv).indexOf(t.id) >= 0);
-  return { key: u.key, name: u.name, pid: t ? t.id : '', admin, boss, hr, sign: signAs_(t, kv), officer: admin || exec || rec, role: admin ? 'admin' : exec ? 'exec' : rec ? 'rec' : 'teacher' };
+  return { key: u.key, name: u.name, pid: t ? t.id : '', admin, boss, hr, sg: boss || (!!t && typeof sgRecs_ === 'function' && sgRecs_(kv).indexOf(t.id) >= 0), sign: signAs_(t, kv), officer: admin || exec || rec, role: admin ? 'admin' : exec ? 'exec' : rec ? 'rec' : 'teacher' };
 }
 /* ========================= ปฏิทินวันทำงาน (อ่านจากระบบลงเวลา) =========================
  * วันพระ จ.–ศ. → เวรเลื่อนไปวันเสาร์ของสัปดาห์นั้น · วันหยุดอื่น/ปิดภาค → งดเวร ไม่นับ
@@ -160,10 +162,21 @@ function offWhy_(d, H) {                                                        
   if (H.brk.some(b => d >= b[0] && d <= b[1])) return 'ปิดภาค';
   return dow_(d) === 0 ? 'วันอาทิตย์' : '';
 }
+/* ---------- ภาคเรียนและวันมาเรียน ใช้ร่วมกันโฮมรูมและกิจสงฆ์ ---------- */
+// ภาคเรียน: ค่าเริ่มต้น ภาค 1 = จันทร์แรกตั้งแต่ 15 พ.ค. 22 สัปดาห์ · ภาค 2 = จันทร์แรกของ พ.ย. 20 สัปดาห์ (ตรงกับแบบบันทึกเดิม) แอดมินแก้ได้
+function hrTerm_(y, t, kv) {
+  const c = String(kv['HR_TERM_' + y + '_' + t] || '').split('|');
+  if (isDay_(c[0]) && Number(c[1]) > 0) return { a: c[0], n: Number(c[1]) };
+  let d = t === '1' ? y + '-05-15' : y + '-11-01'; while (dow_(d) !== 1) d = add_(d, 1);
+  return { a: d, n: t === '1' ? 22 : 20 };
+}
+function hrNow_(kv, d) { d = d || today_(); const y = ayStart_(d).slice(0, 4); return { y, t: d >= hrTerm_(y, '2', kv).a ? '2' : '1' }; }
+// วันที่มาเรียนของสัปดาห์: วันทำงาน จ.–ศ. และวันเสาร์ที่เรียนแทนวันพระ
+function hrDays_(a, H) { const L = []; let pra = 0; for (let i = 0; i < 5; i++) { const d = add_(a, i), w = offWhy_(d, H); if (!w) L.push(d); else if (w.indexOf('วันพระ') >= 0) pra = 1; } const s = add_(a, 5); if (pra && !offWhy_(s, H)) L.push(s); return L; }
 function ayStart_(d) { const y = Number(d.slice(0, 4)); return (d.slice(5) >= '05-01' ? y : y - 1) + '-05-01'; }
 function boot_(p, me) {
   const H = hol_(), from = isDay_((/^\d{4}$/.test(p.ay || '') ? p.ay : ayStart_(today_()).slice(0, 4)) + '-05-01'), to = (Number(from.slice(0, 4)) + 1) + '-04-30', files = {}; mods_().forEach(m => { files[m.n] = m.v; });
-  const o = { ver: MAIN_VER, files, today: today_(), ay: from.slice(0, 4), years: [], hol: H.ok, off: H.days, brk: H.brk, me: { name: me.name, pid: me.pid, role: me.role, officer: me.officer, admin: me.admin, hr: me.hr, boss: me.boss, sign: me.sign },
+  const o = { ver: MAIN_VER, files, today: today_(), ay: from.slice(0, 4), years: [], hol: H.ok, off: H.days, brk: H.brk, me: { name: me.name, pid: me.pid, role: me.role, officer: me.officer, admin: me.admin, hr: me.hr, boss: me.boss, sg: me.sg, sign: me.sign },
               people: people_().map(x => me.admin ? x : { id: x.id, n: x.n, s: x.s, dow: x.dow, on: x.on }), conf: {}, orders: [], rows: [] };
   if (files.Duty) Object.assign(o, dutyBoot_(from, to, me, H));
   if (files.Homeroom) o.hr = hrBoot_(o.ay, me, H);

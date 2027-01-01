@@ -1,6 +1,6 @@
 /* ระบบฝ่ายกิจการนักเรียน · Homeroom.gs = เช็คโฮมรูม (ต้องมี Main.gs ในโปรเจกต์เดียวกัน)
  * สิทธิ์: แอดมิน ผู้บริหาร และผู้กรอกที่ตั้งไว้ของภาคเรียนนั้น = กรอกและดูได้ทุกห้อง · ผู้ตรวจ = ดูได้ทุกห้องและรับรอง · ครูที่ปรึกษา = เห็นเฉพาะห้องของตัวเอง */
-const HOME_VER = '2570-01-01b', SH_HR = 'ห้องโฮมรูม', SH_HS = 'ส่งโฮมรูม', SH_HF = 'บันทึกโฮมรูม';
+const HOME_VER = '2570-01-01c', SH_HR = 'ห้องโฮมรูม', SH_HS = 'ส่งโฮมรูม', SH_HF = 'บันทึกโฮมรูม';
 const HEAD_HOME = {
   'ห้องโฮมรูม': ['รหัส', 'ปีการศึกษา', 'ภาคเรียน', 'ห้อง', 'ห้องเรียนวัด', 'รหัสครูที่ปรึกษา', 'ครูที่ปรึกษา (อ่านอย่างเดียว)', 'รหัสที่ปรึกษาร่วม', 'เช็ค', 'ลำดับ', 'คำสั่ง'],
   'ส่งโฮมรูม': ['รหัส', 'ปีการศึกษา', 'ภาคเรียน', 'สัปดาห์', 'รหัสห้อง', 'ผล', 'หมายเหตุ', 'บันทึกโดย', 'บันทึกเมื่อ'],
@@ -16,14 +16,6 @@ function hrActions_() {
  * แบบบันทึกออนไลน์ของครูปิดไว้จนกว่าแอดมินจะเปิด (HR_ONLINE) ระหว่างปิด แอดมินลองได้ และรายการถูกทำเครื่องหมายว่าทดลอง */
 const HR = { ID: 0, Y: 1, T: 2, ROOM: 3, SITE: 4, P: 5, NAME: 6, CO: 7, ON: 8, SEQ: 9, SRC: 10 }, HS = { ID: 0, Y: 1, T: 2, W: 3, ROOM: 4, RES: 5, NOTE: 6, BY: 7, AT: 8 };
 const HF = { ID: 0, D: 1, ROOM: 2, TT: 3, TXT: 4, ALL: 5, IN: 6, LV: 7, AB: 8, FL: 9, LVN: 10, ABN: 11, BY: 12, AT: 13, TRY: 14 }, HRES = ['ส่ง', 'ส่งช้า', 'ไม่ส่ง'];
-// ภาคเรียน: ค่าเริ่มต้น ภาค 1 = จันทร์แรกตั้งแต่ 15 พ.ค. 22 สัปดาห์ · ภาค 2 = จันทร์แรกของ พ.ย. 20 สัปดาห์ (ตรงกับแบบบันทึกเดิม) แอดมินแก้ได้
-function hrTerm_(y, t, kv) {
-  const c = String(kv['HR_TERM_' + y + '_' + t] || '').split('|');
-  if (isDay_(c[0]) && Number(c[1]) > 0) return { a: c[0], n: Number(c[1]) };
-  let d = t === '1' ? y + '-05-15' : y + '-11-01'; while (dow_(d) !== 1) d = add_(d, 1);
-  return { a: d, n: t === '1' ? 22 : 20 };
-}
-function hrNow_(kv, d) { d = d || today_(); const y = ayStart_(d).slice(0, 4); return { y, t: d >= hrTerm_(y, '2', kv).a ? '2' : '1' }; }
 // ผู้กรอกของภาคปัจจุบัน · ภาคที่ยังไม่ตั้ง ใช้ของภาคก่อนหน้าที่ตั้งไว้ล่าสุด
 function hrRecs_(kv, y, t) {
   if (!y) { const n = hrNow_(kv); y = n.y; t = n.t; }
@@ -162,8 +154,6 @@ function hrForms_(p, me) {
   const kv = kv_(), r = hrGate_(p.h, me, kv), on = kv.HR_ONLINE === 'on'; if (!me.hr && !me.sign && !hrMine_(r, me)) throw new Error('ดูได้เฉพาะห้องของตัวเอง');
   return { h: r[HR.ID], list: str_(SH_HF).filter(x => x[HF.ROOM] === r[HR.ID] && (x[HF.TRY] === '') === on).map(hrFormOut_) };
 }
-// วันที่ต้องมีโฮมรูมในสัปดาห์: วันทำงาน จ.–ศ. และวันเสาร์ที่เรียนแทนวันพระ
-function hrDays_(a, H) { const L = []; let pra = 0; for (let i = 0; i < 5; i++) { const d = add_(a, i), w = offWhy_(d, H); if (!w) L.push(d); else if (w.indexOf('วันพระ') >= 0) pra = 1; } const s = add_(a, 5); if (pra && !offWhy_(s, H)) L.push(s); return L; }
 function hrForm_(p, me) {
   const kv = kv_(), q = hrGate_(p.h, me, kv), on = kv.HR_ONLINE === 'on', d = isDay_(p.d), H = hol_(); if (!me.admin && !hrMine_(q, me)) throw new Error('บันทึกได้เฉพาะครูที่ปรึกษาของห้องนี้');
   const T = hrTerm_(q[HR.Y], q[HR.T], kv); if (!d || d < T.a || d >= add_(T.a, T.n * 7)) throw new Error('วันที่ไม่อยู่ในภาคเรียนของห้องนี้'); if (d > today_()) throw new Error('บันทึกล่วงหน้าไม่ได้');

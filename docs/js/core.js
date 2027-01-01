@@ -1,6 +1,6 @@
-// งานกิจการนักเรียน: ส่วนกลาง (ล็อกอิน เรียกเซิร์ฟเวอร์ วาดหน้า) · ระบบย่อยอยู่ใน duty.js และ homeroom.js
+// งานกิจการนักเรียน: ส่วนกลาง (ล็อกอิน เรียกเซิร์ฟเวอร์ วาดหน้า) · ระบบย่อยอยู่ใน duty.js homeroom.js sangha.js
 const API = 'https://script.google.com/macros/s/AKfycbya4EZMHbbvFupiPaR4wwIo61JS6_U7U3C1cBADOdc8QagsRSaR8EVEcj4IiGhITPT1/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบเวร"
-const NFC = '/nfc-attendance/', VER = '2570-01-01d', GS = { Main: '2570-01-01b', Duty: '2570-01-01b', Homeroom: '2570-01-01b' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
+const NFC = '/nfc-attendance/', VER = '2570-01-01e', GS = { Main: '2570-01-01c', Duty: '2570-01-01b', Homeroom: '2570-01-01c', Sangha: '2570-01-01c' };      // รุ่นไฟล์ .gs ที่เว็บนี้ต้องใช้
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -16,6 +16,7 @@ const IC = {
   hroom: '<path d="M4 20V5l8-2 8 2v15"/><path d="M9 20v-5h6v5M8 9h2M14 9h2"/>', hrec: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="m9 11 2 2 4-4"/>', hsum: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   hsign: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
   hform: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>', hset: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  sgrec: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>', sgsum: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', sgset: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   adm: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -60,6 +61,8 @@ const pages = all => PG.filter(p => (all || (p[3] || 'd') === sysOf(S.pg)) && (!
 const date = (id, v) => `<span class="dw"><input type="date" id="${id}" value="${esc(v || '')}"><span><span>${v ? wd(v) : td(v)}</span>${ic('cal')}</span></span>`;
 const opt = (L, v, h) => (h ? `<option value="">${h}</option>` : '') + L.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
 const pOpt = (v, h) => opt(B.people.filter(x => x.on || x.id === v).map(x => [x.id, x.n + ' ' + x.s]), v, h);
+// แบ่งรายการห้องตามสถานที่
+const bySite = (L, f) => [...new Set(L.map(r => r.s))].map((s, i, a) => (a.length > 1 ? `<p class="hst">${s ? 'ห้องเรียนวัด' + esc(s) : 'โรงเรียนหลัก'}</p>` : '') + L.filter(r => r.s === s).map(f).join('')).join('');
 const dlg = $('#dlg'), show = () => { if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
 const head = (a, b) => `<div class="dh"><div><h2>${a}</h2>${b || ''}</div><button class="btn sm" data-x type="button">ปิด</button></div>`;
 const val = i => { const e = $('#' + i); return e ? e.value.trim() : ''; };
@@ -89,8 +92,8 @@ function draw() {
     app.innerHTML = NEEDLOGIN ? `<section class="card" style="max-width:460px;margin:24px auto;text-align:center"><h2>เข้าสู่ระบบก่อนใช้งาน</h2><p class="muted" style="margin:8px 0 16px">ใช้บัญชีเดียวกับระบบลงเวลา ถ้ายังไม่เคยเข้าระบบลงเวลา ให้ยืนยันตัวตนที่นั่นครั้งแรกครั้งเดียว</p><button class="btn line" id="li" style="width:100%">เข้าสู่ระบบด้วย LINE</button></section>` : FAIL ? `<section class="card" style="max-width:460px;margin:24px auto"><div class="err">${esc(FAIL)}</div><button class="btn pri" id="rf" style="margin-top:12px">ลองใหม่</button></section>` : '<p class="empty"><span class="spin"></span> กำลังโหลด</p>';
     return;
   }
-  if (!pages().some(p => p[0] === S.pg)) S.pg = sysOf(S.pg) === 'h' ? pages()[0][0] : 'home';
-  sys.innerHTML = [['d', 'วาระเวร<wbr><span style="white-space:nowrap">ประจำวัน</span>', 'home'], ['h', 'เช็คโฮมรูม', hr() ? 'hrec' : 'hroom'], ['s', 'สถิติกิจสงฆ์<small>เร็ว ๆ นี้</small>', 'sangha']].map(x => `<button data-go="${x[2]}" class="${sysOf(S.pg) === x[0] ? 'on' : ''}" aria-pressed="${sysOf(S.pg) === x[0]}">${x[1]}</button>`).join('');
+  if (!pages().some(p => p[0] === S.pg)) S.pg = pages().length ? pages()[0][0] : 'home';
+  sys.innerHTML = [['d', 'วาระเวร<wbr><span style="white-space:nowrap">ประจำวัน</span>', 'home'], ['h', 'เช็คโฮมรูม', hr() ? 'hrec' : 'hroom'], ['s', 'บันทึกกิจสงฆ์', 'sgrec']].map(x => `<button data-go="${x[2]}" class="${sysOf(S.pg) === x[0] ? 'on' : ''}" aria-pressed="${sysOf(S.pg) === x[0]}">${x[1]}</button>`).join('');
   me.textContent = B.me.name + ' · ' + { admin: 'แอดมิน', exec: 'ผู้บริหาร', rec: 'ผู้บันทึก', teacher: B.me.sign || 'ครู' }[B.me.role];
   const bt = i => pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${i && IC[p[0]] ? ic(p[0]) + `<span>${p[1]}</span>` : p[1]}</button>`).join('');
   nav.innerHTML = pages().length > 1 ? bt(0) : ''; b.style.gridTemplateColumns = `repeat(${pages().length},minmax(0,1fr))`; b.innerHTML = pages().length > 1 ? bt(1) : '';

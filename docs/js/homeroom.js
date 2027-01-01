@@ -1,7 +1,7 @@
 // งานกิจการนักเรียน: เช็คโฮมรูม
 Object.assign(S, { ht: '', hw: 0, hd: {}, hm: '', him: null, hh: '', hday: '', hf: {}, fv: null });
 const hr = () => !!B && !!B.hr && B.me.hr, sgn = () => !!B && !!B.hr && B.me.sign || '', hv = () => hr() || !!sgn();       // ผู้กรอก / ผู้ตรวจ
-PG.push(['hroom', 'ห้องของฉัน', () => !hv(), 'h'], ['hsign', 'รับรอง', () => hv() && B.hr.online, 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', hv, 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h'], ['sangha', 'กิจสงฆ์', null, 's']);
+PG.push(['hroom', 'ห้องของฉัน', () => !hv(), 'h'], ['hsign', 'รับรอง', () => hv() && B.hr.online, 'h'], ['hrec', 'กรอกการส่ง', () => hr(), 'h'], ['hsum', 'สรุป', hv, 'h'], ['hform', 'แบบบันทึก', () => !!B.hr && B.hr.form, 'h'], ['hset', 'ตั้งค่า', () => hr(), 'h']);
 const HRS = ['ส่ง', 'ส่งช้า', 'ไม่ส่ง'], HV = { 'ส่ง': 100, 'ส่งช้า': 50, 'ไม่ส่ง': 0 }, SITES = ['', 'สวนดอก', 'ดอนจั่น', 'แม่อีด'];
 const hT = () => { const c = B.hr.now; if (!S.ht) S.ht = B.ay === c.y ? c.t : '1'; return S.ht; }, hTerm = t => B.hr.terms[t || hT()], hMon = (w, t) => add(hTerm(t).a, (w - 1) * 7);
 const hLast = t => Math.max(0, Math.min(hTerm(t).n, Math.floor((new Date(today()) - new Date(hTerm(t).a)) / 6048e5) + 1)), hW = () => { const m = Math.max(1, hLast()); if (!S.hw || S.hw > m) S.hw = m; return S.hw; };   // สัปดาห์ล่าสุดที่เริ่มแล้ว
@@ -13,7 +13,6 @@ const hPct = L => L.length ? L.reduce((a, x) => a + HV[x.r], 0) / L.length : nul
 const hMonths = () => { const o = []; for (let w = 1; w <= hTerm().n; w++) { const m = hMon(w).slice(0, 7); if (!o.includes(m)) o.push(m); } return o; }, hWeeks = m => Array.from({ length: hTerm().n }, (_, i) => i + 1).filter(w => m === 'all' || hMon(w).startsWith(m));
 const hTSel = () => `<div class="seg" role="group" aria-label="ภาคเรียน">${['1', '2'].map(t => `<button data-ht="${t}" class="${hT() === t ? 'on' : ''}" aria-pressed="${hT() === t}">ภาคเรียนที่ ${t}</button>`).join('')}</div>`;
 const hWNav = () => { const w = hW(); return `<div class="hwk"><button class="btn" data-hw="${w - 1}" ${w > 1 ? '' : 'disabled'} aria-label="สัปดาห์ก่อน">‹</button><div><h2>สัปดาห์ที่ ${w}</h2><p class="muted small">${hRange(w)}</p></div><button class="btn" data-hw="${w + 1}" ${w < hLast() ? '' : 'disabled'} aria-label="สัปดาห์ถัดไป">›</button></div>`; };
-const bySite = (L, f) => [...new Set(L.map(r => r.s))].map((s, i, a) => (a.length > 1 ? `<p class="hst">${s ? 'ห้องเรียนวัด' + esc(s) : 'โรงเรียนหลัก'}</p>` : '') + L.filter(r => r.s === s).map(f).join('')).join('');
 const hWait = '<section class="card"><p class="empty">ส่วนเช็คโฮมรูมกำลังรอแอดมินอัปเดตเซิร์ฟเวอร์</p></section>', hNone = () => `<section class="card"><p class="empty">ยังไม่มีห้องที่ต้องเช็คในภาคเรียนนี้</p>${hr() ? '<p style="text-align:center"><button class="btn pri" data-go="hset">นำเข้าคำสั่งครูที่ปรึกษา</button></p>' : ''}</section>`;
 /* ---------- การรับรองรายสัปดาห์ (เปิดพร้อมแบบบันทึกออนไลน์) ---------- */
 const hId = w => 'hr-' + B.ay + '-' + hT() + '-' + w, hSg = w => B.hr.online ? (B.hr.signs || {})[hId(w)] || { s: '' } : { s: '' }, hLock = w => ['ส่งตรวจ', 'รับรอง'].includes(hSg(w).s);
@@ -40,7 +39,6 @@ const hLeft = w => hRooms().filter(r => r.on && !hGet(r.id, w)).length;
 function hSums(m) { const W = hWeeks(m); return { W, L: hRooms().map(r => { const a = B.hr.rows.filter(x => x.h === r.id && W.includes(x.w)), c = v => a.filter(x => x.r === v).length; return { r, a, c1: c('ส่ง'), c2: c('ส่งช้า'), c3: c('ไม่ส่ง'), v: hPct(a) }; }).filter(x => x.r.on || x.a.length) }; }
 const hMo = () => { const L = hMonths(), t = hMon(hW()).slice(0, 7); if (S.hm !== 'all' && !L.includes(S.hm)) S.hm = L.includes(t) ? t : L[0]; return S.hm; };
 Object.assign(V, {
-  sangha: () => '<section class="card"><h2>สถิติสรุปกิจสงฆ์</h2><p class="empty">ระบบนี้ยังไม่เปิดใช้ กำลังเตรียมทำเป็นลำดับถัดไป</p></section>',
   hroom() {
     if (!B.hr) return hWait; const L = hRooms().filter(r => r.on);
     if (!B.hr.rooms.length) return '<section class="card"><p class="empty">บัญชีนี้ไม่ได้เป็นครูที่ปรึกษาของห้องที่เช็คในปีการศึกษานี้</p></section>';
